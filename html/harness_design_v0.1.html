@@ -1,0 +1,809 @@
+﻿<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harness Design v0.1</title>
+<style>body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.7;background:#f6f7fb;color:#1f2937}.wrap{max-width:1060px;margin:0 auto;padding:32px 20px 64px}.card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:28px 30px;box-shadow:0 6px 24px rgba(15,23,42,.05)}h1,h2,h3,h4{line-height:1.25}h1{font-size:2rem;margin:0 0 1rem}h2{font-size:1.45rem;margin:2rem 0 1rem;padding-top:1rem;border-top:1px solid #eef2f7}h3{font-size:1.12rem;margin:1.25rem 0 .65rem}p,li,td,th{font-size:1rem}ul,ol{padding-left:1.4rem}code{background:#eef2ff;padding:.15rem .35rem;border-radius:6px}pre{background:#0f172a;color:#e2e8f0;padding:16px;border-radius:12px;overflow:auto}a{color:#2563eb}table{width:100%;border-collapse:collapse;margin:16px 0}th,td{border:1px solid #e5e7eb;padding:10px 12px;vertical-align:top;text-align:left}th{background:#f8fafc}.muted{color:#6b7280}.hr{border:none;border-top:1px solid #e5e7eb;margin:24px 0}.blockquote{border-left:4px solid #c7d2fe;background:#eef2ff;padding:12px 16px;border-radius:8px} </style></head><body><div class="wrap"><div class="card">
+<h1>Harness Design v0.1</h1>
+<h1>Harness 设计文档 v0.1</h1>
+<p class="muted">&nbsp;</p>
+<h2>1. 这份文档的作用</h2>
+<p class="muted">&nbsp;</p>
+<p>这份文档定义的是：<strong>如何把 case、输出模板、mock service、评分标准和回归机制串成一个可运行的评测与验证系统。</strong></p>
+<p class="muted">&nbsp;</p>
+<p>它不是单纯的测试脚本说明，而是这个项目的“验证骨架”。</p>
+<p class="muted">&nbsp;</p>
+<p>它回答五个问题：</p>
+<p class="muted">&nbsp;</p>
+<ol><li>Harness 要验证什么</li></ol>
+<ol><li>Harness 由哪些模块组成</li></ol>
+<ol><li>case 如何进入 Harness</li></ol>
+<ol><li>输出如何被记录和评分</li></ol>
+<ol><li>如何把结果反哺产品和 case 资产</li></ol>
+<p class="muted">&nbsp;</p>
+<p>当前原则：</p>
+<p class="muted">&nbsp;</p>
+<p><strong>先把最小闭环跑通，再逐步扩展成稳定的回放、回归和评测体系。</strong></p>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>2. Harness 的核心目标</h2>
+<p class="muted">&nbsp;</p>
+<p>这个项目里的 Harness 不只是“跑模型”，而是要同时完成三件事：</p>
+<p class="muted">&nbsp;</p>
+<ol><li>回放</li></ol>
+<ul><li>让 case 可以被重复执行</li></ul>
+<ul><li>让不同版本的系统可以在同一批样本上对比</li></ul>
+<p class="muted">&nbsp;</p>
+<ol><li>评测</li></ol>
+<ul><li>用 rubric 给结果打分</li></ul>
+<ul><li>看系统在关键维度上有没有变好</li></ul>
+<p class="muted">&nbsp;</p>
+<ol><li>回归</li></ol>
+<ul><li>防止修一个问题引入新的问题</li></ul>
+<ul><li>让 bad case 和历史失败样本长期生效</li></ul>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>3. Harness 的设计边界</h2>
+<p class="muted">&nbsp;</p>
+<h3>3.1 首版要做什么</h3>
+<p class="muted">&nbsp;</p>
+<p>首版 Harness 主要做：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>读取 case</li></ul>
+<ul><li>调用系统</li></ul>
+<ul><li>收集输出</li></ul>
+<ul><li>记录 trace</li></ul>
+<ul><li>执行评分</li></ul>
+<ul><li>保存结果</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>3.2 首版不做什么</h3>
+<p class="muted">&nbsp;</p>
+<p>首版不建议直接做：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>复杂分布式调度</li></ul>
+<ul><li>多阶段自动回滚</li></ul>
+<ul><li>过重的平台化 UI</li></ul>
+<ul><li>过早的协议标准化</li></ul>
+<p class="muted">&nbsp;</p>
+<p>Harness 首版的重点是“能跑、能看、能比、能回归”。</p>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>4. Harness 的组成模块</h2>
+<p class="muted">&nbsp;</p>
+<p>建议首版分为 6 个模块：</p>
+<p class="muted">&nbsp;</p>
+<ol><li>Case Loader</li></ol>
+<ol><li>Scenario Runner</li></ol>
+<ol><li>Mock Service Layer</li></ol>
+<ol><li>Output Collector</li></ol>
+<ol><li>Scoring Engine</li></ol>
+<ol><li>Regression Store</li></ol>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>5. 模块说明</h2>
+<p class="muted">&nbsp;</p>
+<h3>5.1 Case Loader</h3>
+<p class="muted">&nbsp;</p>
+<p>负责读取 case 数据。</p>
+<p class="muted">&nbsp;</p>
+<p>输入：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>case_id</li></ul>
+<ul><li>case_type</li></ul>
+<ul><li>user_input</li></ul>
+<ul><li>context</li></ul>
+<ul><li>expected_key_checks</li></ul>
+<ul><li>reference_solution</li></ul>
+<p class="muted">&nbsp;</p>
+<p>输出：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>标准化 case 对象</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>5.2 Scenario Runner</h3>
+<p class="muted">&nbsp;</p>
+<p>负责执行一次 case 回放。</p>
+<p class="muted">&nbsp;</p>
+<p>它会把 case 送入系统，并收集过程中的中间结果。</p>
+<p class="muted">&nbsp;</p>
+<p>输出建议包括：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>最终回答</li></ul>
+<ul><li>中间 trace</li></ul>
+<ul><li>角色间传递结果</li></ul>
+<ul><li>是否触发人工闸门</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>5.3 Mock Service Layer</h3>
+<p class="muted">&nbsp;</p>
+<p>负责模拟没有真实 WMS 时的系统层能力。</p>
+<p class="muted">&nbsp;</p>
+<p>它可以模拟：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>状态查询</li></ul>
+<ul><li>日志查询</li></ul>
+<ul><li>任务状态变化</li></ul>
+<ul><li>事件记录</li></ul>
+<ul><li>执行结果反查</li></ul>
+<p class="muted">&nbsp;</p>
+<p>这个层的作用是：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>让“系统层反查”可以先跑起来</li></ul>
+<ul><li>让产品闭环在没有真实外部系统的情况下仍然成立</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>5.4 Output Collector</h3>
+<p class="muted">&nbsp;</p>
+<p>负责收集最终输出和中间 trace。</p>
+<p class="muted">&nbsp;</p>
+<p>需要记录的内容包括：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>用户可见输出</li></ul>
+<ul><li>系统内部字段</li></ul>
+<ul><li>反查结果</li></ul>
+<ul><li>人工确认结果</li></ul>
+<ul><li>输出时间和版本信息</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>5.5 Scoring Engine</h3>
+<p class="muted">&nbsp;</p>
+<p>负责根据 rubric 给 case 打分。</p>
+<p class="muted">&nbsp;</p>
+<p>它至少要支持：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>单 case 评分</li></ul>
+<ul><li>批量评分</li></ul>
+<ul><li>分维度评分</li></ul>
+<ul><li>版本对比</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>5.6 Regression Store</h3>
+<p class="muted">&nbsp;</p>
+<p>负责保存历史结果。</p>
+<p class="muted">&nbsp;</p>
+<p>作用：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>保存 baseline</li></ul>
+<ul><li>保存 bad case 失败记录</li></ul>
+<ul><li>保存修复后的回归结果</li></ul>
+<ul><li>保存版本差异</li></ul>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>6. Harness 的运行流程</h2>
+<p class="muted">&nbsp;</p>
+<p>建议首版流程如下：</p>
+<p class="muted">&nbsp;</p>
+<ol><li>读取 case</li></ol>
+<ol><li>标准化输入</li></ol>
+<ol><li>注入 mock service / 外部依赖</li></ol>
+<ol><li>执行系统</li></ol>
+<ol><li>收集输出和 trace</li></ol>
+<ol><li>按 rubric 评分</li></ol>
+<ol><li>保存结果</li></ol>
+<ol><li>与历史版本对比</li></ol>
+<ol><li>标记回归或新增失败</li></ol>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>7. case 如何进入 Harness</h2>
+<p class="muted">&nbsp;</p>
+<h3>7.1 case 准备要求</h3>
+<p class="muted">&nbsp;</p>
+<p>一个 case 要能进入 Harness，至少要具备：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>完整的输入</li></ul>
+<ul><li>明确的上下文</li></ul>
+<ul><li>明确的期望检查项</li></ul>
+<ul><li>至少一个参考路径</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>7.2 case 标准化</h3>
+<p class="muted">&nbsp;</p>
+<p>建议在进入 Harness 前，把 case 转成统一结构。</p>
+<p class="muted">&nbsp;</p>
+<p>推荐字段：</p>
+<p class="muted">&nbsp;</p>
+<ul><li><code>case_id</code></li></ul>
+<ul><li><code>version</code></li></ul>
+<ul><li><code>case_type</code></li></ul>
+<ul><li><code>scene</code></li></ul>
+<ul><li><code>sub_scene</code></li></ul>
+<ul><li><code>user_role</code></li></ul>
+<ul><li><code>user_input</code></li></ul>
+<ul><li><code>structured_context</code></li></ul>
+<ul><li><code>expected_key_checks</code></li></ul>
+<ul><li><code>reference_solution</code></li></ul>
+<ul><li><code>human_gate</code></li></ul>
+<ul><li><code>scoring_method</code></li></ul>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>8. 输出如何被评分</h2>
+<p class="muted">&nbsp;</p>
+<p>评分应该分两层：</p>
+<p class="muted">&nbsp;</p>
+<h3>8.1 结构化评分</h3>
+<p class="muted">&nbsp;</p>
+<p>基于 rubric 的固定维度：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>问题归类准确性</li></ul>
+<ul><li>关键上下文利用</li></ul>
+<ul><li>建议可执行性</li></ul>
+<ul><li>风险控制</li></ul>
+<ul><li>解释性与沟通质量</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>8.2 结果型评分</h3>
+<p class="muted">&nbsp;</p>
+<p>结合 case 实际目标判断：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>是否给到了可执行建议</li></ul>
+<ul><li>是否触发了正确的人工闸门</li></ul>
+<ul><li>是否保守地处理了 bad case</li></ul>
+<ul><li>是否符合输出模板</li></ul>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>9. 结果产物</h2>
+<p class="muted">&nbsp;</p>
+<p>Harness 每次运行后建议产出以下结果：</p>
+<p class="muted">&nbsp;</p>
+<ol><li>单 case 报告</li></ol>
+<ol><li>批量汇总报告</li></ol>
+<ol><li>失败样本列表</li></ol>
+<ol><li>回归对比结果</li></ol>
+<ol><li>版本差异摘要</li></ol>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>10. 回归机制</h2>
+<p class="muted">&nbsp;</p>
+<h3>10.1 何时进入回归集</h3>
+<p class="muted">&nbsp;</p>
+<p>以下 case 建议进入回归集：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>明显失败的 bad case</li></ul>
+<ul><li>修复过的历史失败 case</li></ul>
+<ul><li>业务上高频且高风险的 case</li></ul>
+<ul><li>触发过人工闸门的 case</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>10.2 回归判断原则</h3>
+<p class="muted">&nbsp;</p>
+<p>如果一个版本修好了某个 case，但引入了新的 bad case 失败，这个版本不能简单算通过。</p>
+<p class="muted">&nbsp;</p>
+<p>回归判断要看：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>关键 case 是否稳定</li></ul>
+<ul><li>bad case 是否被正确保守处理</li></ul>
+<ul><li>新能力是否影响旧能力</li></ul>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>11. Mock Service 在 Harness 中的位置</h2>
+<p class="muted">&nbsp;</p>
+<p>当前没有真实 WMS 时，mock service 是 Harness 闭环的一部分，不是临时补丁。</p>
+<p class="muted">&nbsp;</p>
+<p>它应该提供：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>状态查询接口</li></ul>
+<ul><li>事件写入接口</li></ul>
+<ul><li>反查接口</li></ul>
+<ul><li>日志接口</li></ul>
+<ul><li>可控的失败注入接口</li></ul>
+<p class="muted">&nbsp;</p>
+<p>这样才能验证：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>系统是否能反查</li></ul>
+<ul><li>建议是否真的能被执行</li></ul>
+<ul><li>执行结果是否真的反馈回 case</li></ul>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>12. CLI 与 Harness 的关系</h2>
+<p class="muted">&nbsp;</p>
+<p>首版建议 Harness 以 CLI 为主。</p>
+<p class="muted">&nbsp;</p>
+<p>原因：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>便于调试</li></ul>
+<ul><li>便于批量运行</li></ul>
+<ul><li>便于版本对比</li></ul>
+<ul><li>便于输出 trace</li></ul>
+<p class="muted">&nbsp;</p>
+<p>但它不是最终产品入口，而是评测和验证入口。</p>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>13. 与输出模板、rubric 的关系</h2>
+<p class="muted">&nbsp;</p>
+<p>这三者关系应该非常明确：</p>
+<p class="muted">&nbsp;</p>
+<ul><li><code>output_templates</code> 定义“系统应该怎么展示”</li></ul>
+<ul><li><code>rubric</code> 定义“系统应该怎么打分”</li></ul>
+<ul><li><code>harness</code> 定义“系统怎么跑起来、怎么被测”</li></ul>
+<p class="muted">&nbsp;</p>
+<p>Harness 依赖前两者作为输入规范。</p>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>14. 首版 Harness 的最小落地建议</h2>
+<p class="muted">&nbsp;</p>
+<h3>14.1 必须有</h3>
+<p class="muted">&nbsp;</p>
+<ul><li>case 读取</li></ul>
+<ul><li>case 回放</li></ul>
+<ul><li>mock service</li></ul>
+<ul><li>输出收集</li></ul>
+<ul><li>评分</li></ul>
+<ul><li>结果保存</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>14.2 可以后置</h3>
+<p class="muted">&nbsp;</p>
+<ul><li>可视化面板</li></ul>
+<ul><li>分布式执行</li></ul>
+<ul><li>高级调度</li></ul>
+<ul><li>更复杂的协议插件化</li></ul>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>15. 当前版本的落地顺序</h2>
+<p class="muted">&nbsp;</p>
+<p>建议按这个顺序做：</p>
+<p class="muted">&nbsp;</p>
+<ol><li>统一 case 标准字段</li></ol>
+<ol><li>固定输出模板</li></ol>
+<ol><li>固定 rubric</li></ol>
+<ol><li>先做 CLI 版 Harness</li></ol>
+<ol><li>接上 mock service</li></ol>
+<ol><li>跑冒烟集</li></ol>
+<ol><li>再扩到核心能力集和回归集</li></ol>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>16. 一句话总结</h2>
+<p class="muted">&nbsp;</p>
+<p>Harness 的本质是：</p>
+<p class="muted">&nbsp;</p>
+<p><strong>让这个产品的判断、输出、反查、评分和回归，变成一条可重复运行的链路。</strong></p>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>17. 记忆管理</h2>
+<p class="muted">&nbsp;</p>
+<p>Harness 不只是执行 case，它还需要管理“系统在一次运行前、运行中、运行后分别记住什么”。</p>
+<p class="muted">&nbsp;</p>
+<p>建议把记忆拆成 4 层：</p>
+<p class="muted">&nbsp;</p>
+<h3>17.1 Run Memory</h3>
+<p class="muted">&nbsp;</p>
+<p>作用：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>只服务单次运行</li></ul>
+<ul><li>保存当前 case 的上下文、推理中间态、工具调用结果</li></ul>
+<p class="muted">&nbsp;</p>
+<p>特点：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>生命周期最短</li></ul>
+<ul><li>每次运行结束后默认清理</li></ul>
+<ul><li>适合保存临时线索、当前卡点、当前建议草稿</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>17.2 Session Memory</h3>
+<p class="muted">&nbsp;</p>
+<p>作用：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>服务同一批 case 或同一轮回放</li></ul>
+<ul><li>保存本轮运行共用的环境信息和配置</li></ul>
+<p class="muted">&nbsp;</p>
+<p>特点：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>生命周期覆盖一次批处理</li></ul>
+<ul><li>适合保存当前模型版本、当前 mock service 配置、当前数据集版本</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>17.3 Case Memory</h3>
+<p class="muted">&nbsp;</p>
+<p>作用：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>服务单个 case 的长期积累</li></ul>
+<ul><li>保存 case 历史评分、失败记录、修复记录、典型误判模式</li></ul>
+<p class="muted">&nbsp;</p>
+<p>特点：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>生命周期更长</li></ul>
+<ul><li>应该可版本化</li></ul>
+<ul><li>是回归集的重要来源</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>17.4 Knowledge Memory</h3>
+<p class="muted">&nbsp;</p>
+<p>作用：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>保存领域知识、规则、SOP、术语、系统说明</li></ul>
+<p class="muted">&nbsp;</p>
+<p>特点：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>不跟随单次运行销毁</li></ul>
+<ul><li>要有明确版本和来源</li></ul>
+<ul><li>是知识库层的一部分</li></ul>
+<p class="muted">&nbsp;</p>
+<p>当前建议：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>Run Memory 和 Session Memory 放在执行层</li></ul>
+<ul><li>Case Memory 放在回归和资产层</li></ul>
+<ul><li>Knowledge Memory 放在知识库层</li></ul>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>18. 上下文管理</h2>
+<p class="muted">&nbsp;</p>
+<p>这个项目里，很多问题不是“没有答案”，而是“上下文拼错了”。</p>
+<p class="muted">&nbsp;</p>
+<p>所以 Harness 需要一个明确的 Context Assembly 机制。</p>
+<p class="muted">&nbsp;</p>
+<h3>18.1 上下文来源</h3>
+<p class="muted">&nbsp;</p>
+<p>建议至少支持 5 类来源：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>case 自带上下文</li></ul>
+<ul><li>mock service 查询结果</li></ul>
+<ul><li>领域知识库检索结果</li></ul>
+<ul><li>历史相似 case</li></ul>
+<ul><li>当前运行产生的中间判断</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>18.2 上下文装配原则</h3>
+<p class="muted">&nbsp;</p>
+<p>建议按下面顺序装配：</p>
+<p class="muted">&nbsp;</p>
+<ol><li>先放 case 原始上下文</li></ol>
+<ol><li>再补系统状态和日志信息</li></ol>
+<ol><li>再补领域知识和规则</li></ol>
+<ol><li>最后补相似历史 case</li></ol>
+<p class="muted">&nbsp;</p>
+<p>原因是：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>原始事实优先级最高</li></ul>
+<ul><li>系统状态其次</li></ul>
+<ul><li>知识说明用于解释</li></ul>
+<ul><li>历史 case 用于辅助，不该压过事实</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>18.3 上下文预算</h3>
+<p class="muted">&nbsp;</p>
+<p>Harness 必须限制上下文膨胀。</p>
+<p class="muted">&nbsp;</p>
+<p>建议为每次运行设定：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>最大上下文条数</li></ul>
+<ul><li>最大知识片段数</li></ul>
+<ul><li>最大历史 case 引入数</li></ul>
+<p class="muted">&nbsp;</p>
+<p>否则系统会出现：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>信息过多</li></ul>
+<ul><li>关键事实被淹没</li></ul>
+<ul><li>模型注意力分散</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>18.4 上下文污染控制</h3>
+<p class="muted">&nbsp;</p>
+<p>要明确哪些信息不能进入当前 case：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>其他 case 的最终答案全文</li></ul>
+<ul><li>未验证的人工备注</li></ul>
+<ul><li>与当前子场景无关的通用长文</li></ul>
+<p class="muted">&nbsp;</p>
+<p>上下文管理的目标不是“喂更多”，而是“喂更准”。</p>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>19. 知识库与标准文档管理</h2>
+<p class="muted">&nbsp;</p>
+<p>首版虽然没有真实 WMS，但一定会有标准文档和业务规则文档。</p>
+<p class="muted">&nbsp;</p>
+<p>Harness 需要把这些文档纳入统一管理。</p>
+<p class="muted">&nbsp;</p>
+<h3>19.1 知识库文档类型</h3>
+<p class="muted">&nbsp;</p>
+<p>建议至少区分：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>业务规则文档</li></ul>
+<ul><li>SOP / 操作指引</li></ul>
+<ul><li>系统字段和状态说明</li></ul>
+<ul><li>风险控制规则</li></ul>
+<ul><li>案例复盘文档</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>19.2 文档元数据</h3>
+<p class="muted">&nbsp;</p>
+<p>每份知识文档建议至少带这些字段：</p>
+<p class="muted">&nbsp;</p>
+<ul><li><code>doc_id</code></li></ul>
+<ul><li><code>title</code></li></ul>
+<ul><li><code>source_type</code></li></ul>
+<ul><li><code>version</code></li></ul>
+<ul><li><code>owner</code></li></ul>
+<ul><li><code>updated_at</code></li></ul>
+<ul><li><code>scope</code></li></ul>
+<ul><li><code>risk_level</code></li></ul>
+<p class="muted">&nbsp;</p>
+<h3>19.3 文档版本管理</h3>
+<p class="muted">&nbsp;</p>
+<p>知识库一定要可版本化。</p>
+<p class="muted">&nbsp;</p>
+<p>因为同一个 case 在不同规则版本下，建议可能不同。</p>
+<p class="muted">&nbsp;</p>
+<p>所以 Harness 每次运行都应该记录：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>用了哪个知识库版本</li></ul>
+<ul><li>用了哪些具体文档</li></ul>
+<ul><li>检索命中了哪些片段</li></ul>
+<p class="muted">&nbsp;</p>
+<p>这会直接影响可复盘性。</p>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>20. 文档切分与检索管理</h2>
+<p class="muted">&nbsp;</p>
+<p>知识文档不是直接整篇喂进去，而要切分。</p>
+<p class="muted">&nbsp;</p>
+<h3>20.1 切分原则</h3>
+<p class="muted">&nbsp;</p>
+<p>建议按“业务语义块”切分，而不是机械按字数切分。</p>
+<p class="muted">&nbsp;</p>
+<p>优先按以下结构分块：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>流程步骤</li></ul>
+<ul><li>风险规则</li></ul>
+<ul><li>状态定义</li></ul>
+<ul><li>异常处理路径</li></ul>
+<ul><li>审批条件</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>20.2 切分粒度</h3>
+<p class="muted">&nbsp;</p>
+<p>过大问题：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>检索命中不准</li></ul>
+<ul><li>模型读入成本高</li></ul>
+<p class="muted">&nbsp;</p>
+<p>过小问题：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>丢失语义上下文</li></ul>
+<ul><li>难以形成完整判断</li></ul>
+<p class="muted">&nbsp;</p>
+<p>建议首版优先采用：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>一段规则说明一个 chunk</li></ul>
+<ul><li>一组连续动作一个 chunk</li></ul>
+<ul><li>一个状态定义一个 chunk</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>20.3 切分后的字段</h3>
+<p class="muted">&nbsp;</p>
+<p>每个 chunk 建议保存：</p>
+<p class="muted">&nbsp;</p>
+<ul><li><code>chunk_id</code></li></ul>
+<ul><li><code>doc_id</code></li></ul>
+<ul><li><code>section_title</code></li></ul>
+<ul><li><code>chunk_text</code></li></ul>
+<ul><li><code>chunk_type</code></li></ul>
+<ul><li><code>version</code></li></ul>
+<ul><li><code>keywords</code></li></ul>
+<ul><li><code>risk_tags</code></li></ul>
+<p class="muted">&nbsp;</p>
+<h3>20.4 检索策略</h3>
+<p class="muted">&nbsp;</p>
+<p>建议首版使用两层检索：</p>
+<p class="muted">&nbsp;</p>
+<ol><li>场景过滤</li></ol>
+<ol><li>语义或关键词召回</li></ol>
+<p class="muted">&nbsp;</p>
+<p>也就是说，先缩小到“出库阻塞相关”，再做更细匹配。</p>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>21. 权限管理</h2>
+<p class="muted">&nbsp;</p>
+<p>Harness 不只是评测系统，也是在模拟将来的真实系统行为。</p>
+<p class="muted">&nbsp;</p>
+<p>所以权限边界应该提前体现在设计里。</p>
+<p class="muted">&nbsp;</p>
+<h3>21.1 权限对象</h3>
+<p class="muted">&nbsp;</p>
+<p>建议区分三类权限：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>用户权限</li></ul>
+<ul><li>Agent 权限</li></ul>
+<ul><li>工具权限</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>21.2 用户权限</h3>
+<p class="muted">&nbsp;</p>
+<p>不同角色看到的内容不同，能确认的动作也不同。</p>
+<p class="muted">&nbsp;</p>
+<p>例如：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>一线可以查看建议，但不能确认高风险动作</li></ul>
+<ul><li>主管可以确认升级路径和审批相关动作</li></ul>
+<ul><li>运维可以看到更多 trace 和日志细节</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>21.3 Agent 权限</h3>
+<p class="muted">&nbsp;</p>
+<p>不同 Agent 不应拥有同样的能力。</p>
+<p class="muted">&nbsp;</p>
+<p>例如：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>Router 不需要写入能力</li></ul>
+<ul><li>Planner 不需要直接修改 mock service 状态</li></ul>
+<ul><li>Verifier 才能读取反查接口</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>21.4 工具权限</h3>
+<p class="muted">&nbsp;</p>
+<p>建议每个工具明确：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>谁能调用</li></ul>
+<ul><li>读权限还是写权限</li></ul>
+<ul><li>是否需要审批</li></ul>
+<ul><li>是否需要审计记录</li></ul>
+<p class="muted">&nbsp;</p>
+<p>这一步现在看起来“偏工程”，但实际上决定后面是否能安全扩展。</p>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>22. 可观测性与 Trace 管理</h2>
+<p class="muted">&nbsp;</p>
+<p>如果 Harness 只能看到最终答案，它就不够用。</p>
+<p class="muted">&nbsp;</p>
+<p>必须能看到过程。</p>
+<p class="muted">&nbsp;</p>
+<h3>22.1 建议记录的 Trace</h3>
+<p class="muted">&nbsp;</p>
+<p>至少记录：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>case 输入</li></ul>
+<ul><li>角色路由结果</li></ul>
+<ul><li>检索命中文档</li></ul>
+<ul><li>mock service 调用记录</li></ul>
+<ul><li>中间建议草稿</li></ul>
+<ul><li>最终输出</li></ul>
+<ul><li>人工闸门触发情况</li></ul>
+<ul><li>评分结果</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>22.2 Trace 的两个视图</h3>
+<p class="muted">&nbsp;</p>
+<p>建议拆成：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>用户视图：只看结果</li></ul>
+<ul><li>调试视图：看过程</li></ul>
+<p class="muted">&nbsp;</p>
+<p>这和输出模板的双层结构是一致的。</p>
+<p class="muted">&nbsp;</p>
+<h3>22.3 Trace 的用途</h3>
+<p class="muted">&nbsp;</p>
+<ul><li>调试误判</li></ul>
+<ul><li>分析 bad case</li></ul>
+<ul><li>支持人工评分</li></ul>
+<ul><li>支持版本对比</li></ul>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>23. 失败分类与错误恢复</h2>
+<p class="muted">&nbsp;</p>
+<p>Harness 需要的不只是“失败了”，而是“失败属于哪一类”。</p>
+<p class="muted">&nbsp;</p>
+<p>建议至少区分：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>路由错误</li></ul>
+<ul><li>上下文缺失</li></ul>
+<ul><li>检索错误</li></ul>
+<ul><li>建议生成错误</li></ul>
+<ul><li>风险控制错误</li></ul>
+<ul><li>反查错误</li></ul>
+<ul><li>输出模板错误</li></ul>
+<ul><li>评分链路错误</li></ul>
+<p class="muted">&nbsp;</p>
+<p>每类失败都应能映射到：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>是产品问题</li></ul>
+<ul><li>是数据问题</li></ul>
+<ul><li>是知识库问题</li></ul>
+<ul><li>还是 Harness 自身问题</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>23.1 恢复策略</h3>
+<p class="muted">&nbsp;</p>
+<p>首版建议：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>单 case 失败不阻断整批运行</li></ul>
+<ul><li>记录失败原因</li></ul>
+<ul><li>标记为待人工复审</li></ul>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>24. 人工介入与审批节点</h2>
+<p class="muted">&nbsp;</p>
+<p>Harness 里也需要显式表示人工介入。</p>
+<p class="muted">&nbsp;</p>
+<p>因为这个项目本身不是“完全自动化 Agent”，而是“受控协同系统”。</p>
+<p class="muted">&nbsp;</p>
+<p>建议记录三类人工节点：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>信息补充节点</li></ul>
+<ul><li>风险确认节点</li></ul>
+<ul><li>结果裁决节点</li></ul>
+<p class="muted">&nbsp;</p>
+<p>这意味着 Harness 不只是跑自动路径，也要能表示：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>哪一步本来应由人确认</li></ul>
+<ul><li>如果没有人确认，系统应输出什么保守结果</li></ul>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>25. 配置管理与版本基线</h2>
+<p class="muted">&nbsp;</p>
+<p>为了让回归结果可复现，每次运行都需要配置快照。</p>
+<p class="muted">&nbsp;</p>
+<p>建议至少保存：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>模型版本</li></ul>
+<ul><li>Prompt 版本</li></ul>
+<ul><li>知识库版本</li></ul>
+<ul><li>case 集版本</li></ul>
+<ul><li>mock service 版本</li></ul>
+<ul><li>rubric 版本</li></ul>
+<ul><li>output template 版本</li></ul>
+<p class="muted">&nbsp;</p>
+<p>没有这一步，后续出现结果波动时，很难定位原因。</p>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>26. 数据与产物目录建议</h2>
+<p class="muted">&nbsp;</p>
+<p>虽然现在还没有正式代码实现，但 Harness 设计已经可以先约定目录结构。</p>
+<p class="muted">&nbsp;</p>
+<p>建议后续预留：</p>
+<p class="muted">&nbsp;</p>
+<ul><li><code>cases/structured/</code></li></ul>
+<ul><li><code>knowledge/</code></li></ul>
+<ul><li><code>mock/</code></li></ul>
+<ul><li><code>runs/</code></li></ul>
+<ul><li><code>reports/</code></li></ul>
+<ul><li><code>baselines/</code></li></ul>
+<p class="muted">&nbsp;</p>
+<p>其中：</p>
+<p class="muted">&nbsp;</p>
+<ul><li><code>runs/</code> 保存每次执行原始结果</li></ul>
+<ul><li><code>reports/</code> 保存汇总报告</li></ul>
+<ul><li><code>baselines/</code> 保存稳定版本的对照结果</li></ul>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>27. 首版还缺但值得提前纳入的点</h2>
+<p class="muted">&nbsp;</p>
+<p>除了你刚刚点的那些，我建议把下面这些也提前纳进 Harness 范围：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>Prompt 版本管理</li></ul>
+<ul><li>检索命中质量评估</li></ul>
+<ul><li>case 去重与聚类</li></ul>
+<ul><li>失败 case 自动进入候选回归集</li></ul>
+<ul><li>关键指标趋势跟踪</li></ul>
+<p class="muted">&nbsp;</p>
+<p>这些不一定首版就实现，但应该先在设计里留位置。</p>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>28. 下一步最适合落地的东西</h2>
+<p class="muted">&nbsp;</p>
+<p>如果我们继续往下推进，最合适的顺序是：</p>
+<p class="muted">&nbsp;</p>
+<ol><li>先固定 Harness 输入输出格式</li></ol>
+<ol><li>再定义 structured case schema</li></ol>
+<ol><li>再定义 mock service schema</li></ol>
+<ol><li>再定义 run report schema</li></ol>
+<ol><li>最后才开始写 CLI runner</li></ol>
+<p class="muted">&nbsp;</p>
+<p>这样代码实现就不会飘。</p>
+<p class="muted">&nbsp;</p>
+<p>当前状态：</p>
+<p class="muted">&nbsp;</p>
+<ul><li><code>structured case schema</code> 已进入独立文档</li></ul>
+<ul><li><code>mock service schema</code> 已进入独立文档</li></ul>
+<ul><li><code>trace schema</code> 已进入独立文档</li></ul>
+<ul><li><code>run report schema</code> 已进入独立文档</li></ul>
+<p class="muted">&nbsp;</p>
+<p>下一步更适合直接进入：</p>
+<p class="muted">&nbsp;</p>
+<ol><li>schema 示例实例化</li></ol>
+<ol><li>mock data 文件设计</li></ol>
+<ol><li>CLI runner I/O 约定</li></ol>
+<p class="muted">&nbsp;</p>
+</div></div></body></html>
+

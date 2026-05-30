@@ -245,8 +245,9 @@
    - 决定是否继续、是否升级、是否走人工审批
 
 5. 系统执行结果反查
-   - 查日志、查 WMS 动作、查任务状态变化
-   - 判断建议是否被执行、执行了哪条、结果如何
+    - 查日志、查 WMS 动作、查任务状态变化
+    - 判断建议是否被执行、执行了哪条、结果如何
+    - 在当前没有真实 WMS 的阶段，优先通过 mock service / simulation layer / event record 来完成反查验证
 
 6. 系统沉淀案例
    - 把真实执行结果写回 case 资产
@@ -275,6 +276,7 @@
 - 能解释建议依据
 - 能支持人工确认
 - 能支持系统层反查
+- 在缺少真实 WMS 时，能通过 mock service 仍然完成闭环验证
 
 后置能力：
 
@@ -423,7 +425,11 @@ v0.1 这一版的意义不是定最终答案，而是把问题对象、主场景
 
 - [产品定义与 PRD 初稿 v0.1](D:/project/ops-agent-lab/docs/product_prd_v0.1.md)
 - [Case、Bad Case 与测试集策略 v0.1](D:/project/ops-agent-lab/eval/case_strategy_v0.1.md)
+- [Case 评分 Rubric v0.1](D:/project/ops-agent-lab/eval/rubric_v0.1.md)
+- [输出卡片模板 v0.1](D:/project/ops-agent-lab/cases/output_templates_v0.1.md)
 - [交互方式与 Agent 协作方式分析 v0.1](D:/project/ops-agent-lab/architecture/interaction_and_protocol_v0.1.md)
+- [Harness 设计文档 v0.1](D:/project/ops-agent-lab/architecture/harness_design_v0.1.md)
+- [Harness Schemas v0.1](D:/project/ops-agent-lab/architecture/harness_schemas_v0.1.md)
 - [Seed Cases v0.1](D:/project/ops-agent-lab/cases/seed_cases_v0.1.md)
 
 ### 5.3 当前关系
@@ -433,8 +439,12 @@ v0.1 这一版的意义不是定最终答案，而是把问题对象、主场景
 - `prd_master_v0.1.md` 作为唯一主产品基线
 - `product_prd_v0.1.md` 作为前期探索稿，后续内容逐步吸收到主 PRD
 - `case_strategy_v0.1.md` 负责说明 case 方法论
+- `rubric_v0.1.md` 负责定义评分口径
 - `seed_cases_v0.1.md` 负责承载真实 case 资产
+- `output_templates_v0.1.md` 负责定义用户侧与系统侧输出结构
 - `interaction_and_protocol_v0.1.md` 负责承载交互与协作选型
+- `harness_design_v0.1.md` 负责承载 Harness 总体设计
+- `harness_schemas_v0.1.md` 负责固定 Harness 输入输出 schema
 
 也就是说：
 
@@ -447,23 +457,11 @@ v0.1 这一版的意义不是定最终答案，而是把问题对象、主场景
 
 当前建议后续按下面顺序推进：
 
-1. 过一遍主 PRD 结构
-   目标：确认这份文档的章节框架是不是合理
-
-2. 正式写主 PRD v1 第一轮内容
-   重点先写：
-   - 产品背景与目标
-   - 产品边界
-   - 主场景定义
-   - 用户与角色
-   - 痛点
-   - 核心流程
-
-3. 再补交互、能力、风控、MVP
-
-4. 再补版本记录和引用支撑文档
-
-5. 与此同时，种子 case 持续增长，但不抢主 PRD 主线
+1. 继续细化 Harness 输入输出规范
+2. 把 case / mock service / trace / report schema 固定下来
+3. 基于 schema 进入 CLI runner 设计
+4. 同步扩写 case 资产与回归集
+5. 再进入 MVP 实现准备
 
 ---
 
@@ -492,28 +490,24 @@ v0.1 这一版的意义不是定最终答案，而是把问题对象、主场景
 
 ## 8. 本轮输出结论
 
-本轮的结论不是“PRD 已经写完”，而是：
+本轮的结论不是“项目已经做完”，而是：
 
-1. 现在应该进入正式写主 PRD 的阶段。
+1. 主 PRD 第一轮正文已经完成。
 2. 当前不建议把 PRD 拆成多个并行主文档。
-3. 当前适合维护一个主 PRD 大文档，并通过 Git 做版本化管理。
-4. 现有 case、评测、交互分析文档已经足够支撑主 PRD 起草。
+3. 当前已经形成 `PRD -> case -> rubric -> output template -> harness -> schema` 的连续主线。
+4. 接下来最适合从设计文档进入结构规范和实现准备。
 
 ---
 
 ## 9. 下一步动作
 
-下一步建议直接开始写：
+下一步建议直接开始：
 
-**主 PRD v1 第一轮正文**
+**Harness schema 实例化与 CLI runner 设计**
 
-优先写的 6 个模块建议是：
+优先顺序建议是：
 
-1. 产品背景与目标
-2. 产品边界与非目标
-3. 主场景定义
-4. 用户与角色
-5. 现状流程与核心痛点
-6. 核心交互流程
-
-等这 6 块写稳后，再继续往能力、风控、MVP、评测关系上压。
+1. 固定 structured case 示例
+2. 固定 mock service 示例
+3. 固定 trace / report 示例
+4. 再进入 CLI runner 输入输出设计

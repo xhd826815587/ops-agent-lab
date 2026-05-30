@@ -38,23 +38,29 @@
 <ul><li>HTML 阅读版生成并可浏览器打开</li></ul>
 <ul><li>主 PRD 第 4.1 节 <code>产品背景与项目目标</code> 初稿完成</li></ul>
 <ul><li>主 PRD 第 4.2 - 4.14 节正式正文完成</li></ul>
+<ul><li>主 PRD 补充 mock service 版系统层反查说明</li></ul>
 <ul><li>文档总索引 <code>index.md</code> 创建</li></ul>
 <ul><li><code>index.md</code> 升级为带更新时间和变更摘要的目录面板</li></ul>
+<ul><li><code>eval/rubric_v0.1.md</code> 创建</li></ul>
+<ul><li><code>cases/output_templates_v0.1.md</code> 创建</li></ul>
+<ul><li><code>cases/output_templates_v0.1.md</code> 调整为用户层 / 系统层双层结构</li></ul>
+<ul><li><code>architecture/harness_design_v0.1.md</code> 创建</li></ul>
+<ul><li><code>architecture/harness_design_v0.1.md</code> 细化为记忆 / 上下文 / 知识库 / 权限 / trace / 版本治理结构</li></ul>
+<ul><li><code>architecture/harness_schemas_v0.1.md</code> 创建</li></ul>
+<ul><li><code>architecture/harness_schemas_v0.1.md</code> 创建</li></ul>
 <p class="muted">&nbsp;</p>
 <h3>进行中</h3>
 <p class="muted">&nbsp;</p>
 <ul><li>核心文档与支持文档关系固化</li></ul>
-<ul><li>开始进入 case 评分 rubric 与输出模板准备</li></ul>
 <ul><li>反馈闭环设计补充</li></ul>
+<ul><li>mock service / simulation layer 设计补充</li></ul>
+<ul><li>输出模板用户侧信息压缩优化</li></ul>
+<ul><li>Harness schema 实例化准备</li></ul>
 <p class="muted">&nbsp;</p>
 <h3>待完成</h3>
 <p class="muted">&nbsp;</p>
-<ul><li>主 PRD 正文第一轮</li></ul>
-<ul><li>case 评分 rubric</li></ul>
-<ul><li>输出卡片模板</li></ul>
-<ul><li>Harness 设计文档</li></ul>
+<ul><li>CLI runner 输入输出设计</li></ul>
 <ul><li>迭代节奏与版本记录机制</li></ul>
-<p class="muted">&nbsp;</p>
 <hr class="hr">
 <p class="muted">&nbsp;</p>
 <h2>3. 项目总阶段</h2>
@@ -126,7 +132,7 @@
 <p class="muted">&nbsp;</p>
 <p>状态：</p>
 <p class="muted">&nbsp;</p>
-<ul><li>待开始正式展开</li></ul>
+<ul><li>进行中：输出模板已建立，后续继续细化角色化展示</li></ul>
 <p class="muted">&nbsp;</p>
 <h3>Phase 4：评测与 Harness 设计</h3>
 <p class="muted">&nbsp;</p>
@@ -139,11 +145,12 @@
 <p class="muted">&nbsp;</p>
 <ul><li>rubric v1</li></ul>
 <ul><li>Harness 设计稿</li></ul>
+<ul><li>Harness schemas</li></ul>
 <ul><li>测试集分层方案</li></ul>
 <p class="muted">&nbsp;</p>
 <p>状态：</p>
 <p class="muted">&nbsp;</p>
-<ul><li>待开始正式展开</li></ul>
+<ul><li>进行中：rubric、output template、harness 设计初稿已建立，准备进入 schema 细化</li></ul>
 <p class="muted">&nbsp;</p>
 <h3>Phase 5：MVP 设计与实现准备</h3>
 <p class="muted">&nbsp;</p>
@@ -167,12 +174,10 @@
 <p class="muted">&nbsp;</p>
 <p>后续严格按这个顺序推进：</p>
 <p class="muted">&nbsp;</p>
-<ol><li>完善 <code>plan.md</code></li></ol>
-<ol><li>进入主 PRD 第一轮正文</li></ol>
-<ol><li>补充 case 资产</li></ol>
-<ol><li>编写 case 评分 rubric</li></ol>
-<ol><li>设计输出卡片模板</li></ol>
-<ol><li>设计 Harness</li></ol>
+<ol><li>细化 Harness 输入输出规范</li></ol>
+<ol><li>定义 structured case / mock / trace / report schema</li></ol>
+<ol><li>准备 CLI runner 输入输出设计</li></ol>
+<ol><li>扩写 case 资产与回归集</li></ol>
 <ol><li>收敛 MVP</li></ol>
 <p class="muted">&nbsp;</p>
 <p>也就是说：</p>
@@ -266,6 +271,12 @@
 <p class="muted">&nbsp;</p>
 <ul><li>不同 case 的目标输出卡片模板</li></ul>
 <p class="muted">&nbsp;</p>
+<h4>4. `architecture/harness_schemas_v0.1.md`</h4>
+<p class="muted">&nbsp;</p>
+<p>作用：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>固定 Harness 的 case / mock / trace / report schema</li></ul>
+<p class="muted">&nbsp;</p>
 <hr class="hr">
 <p class="muted">&nbsp;</p>
 <h2>6. 文档关系</h2>
@@ -294,6 +305,9 @@
 <p class="muted">&nbsp;</p>
 <ul><li><code>architecture/harness_design_v0.1.md</code></li></ul>
 <p>  -&gt; 定义怎么回放、回归、验证</p>
+<p class="muted">&nbsp;</p>
+<ul><li><code>architecture/harness_schemas_v0.1.md</code></li></ul>
+<p>  -&gt; 定义 Harness 输入输出结构</p>
 <p class="muted">&nbsp;</p>
 <hr class="hr">
 <p class="muted">&nbsp;</p>
@@ -335,10 +349,10 @@
 <p class="muted">&nbsp;</p>
 <p>下一步建议：</p>
 <p class="muted">&nbsp;</p>
-<ol><li>先由你审核 <code>docs/prd_master_v0.1.md</code> 的第一轮正文</li></ol>
-<ol><li>我们根据你的反馈再收口边界和措辞</li></ol>
-<ol><li>随后开始 <code>case 评分 rubric</code> 与 <code>输出模板</code> 的细化</li></ol>
-<ol><li>同时遵守“每完成一个节点就更新 <code>plan.md</code>”的规则</li></ol>
+<ol><li>继续细化 Harness 的输入输出规范</li></ol>
+<ol><li>定义 structured case schema</li></ol>
+<ol><li>定义 mock service schema</li></ol>
+<ol><li>再进入 CLI runner 的设计</li></ol>
 <p class="muted">&nbsp;</p>
 </div></div></body></html>
 

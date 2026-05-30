@@ -1,0 +1,230 @@
+﻿<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Output Templates v0.1</title>
+<style>body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.7;background:#f6f7fb;color:#1f2937}.wrap{max-width:1060px;margin:0 auto;padding:32px 20px 64px}.card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:28px 30px;box-shadow:0 6px 24px rgba(15,23,42,.05)}h1,h2,h3,h4{line-height:1.25}h1{font-size:2rem;margin:0 0 1rem}h2{font-size:1.45rem;margin:2rem 0 1rem;padding-top:1rem;border-top:1px solid #eef2f7}h3{font-size:1.12rem;margin:1.25rem 0 .65rem}p,li,td,th{font-size:1rem}ul,ol{padding-left:1.4rem}code{background:#eef2ff;padding:.15rem .35rem;border-radius:6px}pre{background:#0f172a;color:#e2e8f0;padding:16px;border-radius:12px;overflow:auto}a{color:#2563eb}table{width:100%;border-collapse:collapse;margin:16px 0}th,td{border:1px solid #e5e7eb;padding:10px 12px;vertical-align:top;text-align:left}th{background:#f8fafc}.muted{color:#6b7280}.hr{border:none;border-top:1px solid #e5e7eb;margin:24px 0}.blockquote{border-left:4px solid #c7d2fe;background:#eef2ff;padding:12px 16px;border-radius:8px} </style></head><body><div class="wrap"><div class="card">
+<h1>Output Templates v0.1</h1>
+<h1>输出卡片模板 v0.1</h1>
+<p class="muted">&nbsp;</p>
+<h2>1. 这份文档的作用</h2>
+<p class="muted">&nbsp;</p>
+<p>这份文档定义的是：<strong>当系统对一个 case 给出结果时，最终应该怎么展示给用户。</strong></p>
+<p class="muted">&nbsp;</p>
+<p>它不是 UI 细节文档，而是输出结构文档。</p>
+<p class="muted">&nbsp;</p>
+<p>目标是让系统在不同角色、不同问题类型下，输出都具备：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>可读性</li></ul>
+<ul><li>可执行性</li></ul>
+<ul><li>可解释性</li></ul>
+<ul><li>可回查性</li></ul>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>2. 统一输出原则</h2>
+<p class="muted">&nbsp;</p>
+<h3>2.1 先结论，后理由，再动作</h3>
+<p class="muted">&nbsp;</p>
+<p>首版输出建议统一遵循：</p>
+<p class="muted">&nbsp;</p>
+<ol><li>先说当前判断</li></ol>
+<ol><li>再说为什么这么判断</li></ol>
+<ol><li>再说下一步怎么做</li></ol>
+<ol><li>再说哪些地方需要人工确认</li></ol>
+<p class="muted">&nbsp;</p>
+<h3>2.2 输出不要太长</h3>
+<p class="muted">&nbsp;</p>
+<p>首版输出应尽量压缩成卡片式结构，不要一次铺太多段。</p>
+<p class="muted">&nbsp;</p>
+<h3>2.3 输出必须区分角色</h3>
+<p class="muted">&nbsp;</p>
+<p>不同角色看到的信息层级应该不同。</p>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>3. 标准输出卡片结构</h2>
+<p class="muted">&nbsp;</p>
+<p>建议一个标准卡片对用户展示以下 5 个区域：</p>
+<p class="muted">&nbsp;</p>
+<ol><li>问题判断</li></ol>
+<ol><li>当前卡点</li></ol>
+<ol><li>建议动作</li></ol>
+<ol><li>风险提示</li></ol>
+<ol><li>人工确认项</li></ol>
+<p class="muted">&nbsp;</p>
+<p>其中“关键依据”和“反查入口”建议作为折叠区或二级详情呈现，不放在默认首屏里。</p>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>4. 标准输出模板</h2>
+<p class="muted">&nbsp;</p>
+<h3>4.1 通用模板</h3>
+<p class="muted">&nbsp;</p>
+<p>建议用户侧输出采用以下结构：</p>
+<p class="muted">&nbsp;</p>
+<p>```text</p>
+<p>【问题判断】</p>
+<p>当前更像是：XXX 问题。</p>
+<p class="muted">&nbsp;</p>
+<p>【当前卡点】</p>
+<p>卡在：XXX 环节。</p>
+<p class="muted">&nbsp;</p>
+<p>【关键依据】</p>
+<ul><li>依据 1</li></ul>
+<ul><li>依据 2</li></ul>
+<ul><li>依据 3</li></ul>
+<p class="muted">&nbsp;</p>
+<p>【建议动作】</p>
+<ol><li>先查 XXX</li></ol>
+<ol><li>再查 XXX</li></ol>
+<ol><li>必要时走 XXX</li></ol>
+<p class="muted">&nbsp;</p>
+<p>【风险提示】</p>
+<ul><li>当前不建议直接做 XXX</li></ul>
+<ul><li>如果 XXX 不成立，需要升级主管/运维</li></ul>
+<p class="muted">&nbsp;</p>
+<p>【人工确认】</p>
+<ul><li>是否继续执行</li></ul>
+<ul><li>是否需要升级</li></ul>
+<ul><li>是否允许走人工审批</li></ul>
+<p>```</p>
+<p class="muted">&nbsp;</p>
+<h3>4.2 折叠详情</h3>
+<p class="muted">&nbsp;</p>
+<p>建议默认折叠展示的内容包括：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>关键依据</li></ul>
+<ul><li>反查入口</li></ul>
+<ul><li>更细的日志/事件线索</li></ul>
+<p class="muted">&nbsp;</p>
+<p>这些内容对用户不是第一优先级，但对主管、运维和后续回放很重要。</p>
+<p class="muted">&nbsp;</p>
+<h3>4.3 系统内部字段</h3>
+<p class="muted">&nbsp;</p>
+<p>下面这些字段建议保留在系统 trace、评测和回放层，不直接给普通用户展示：</p>
+<p class="muted">&nbsp;</p>
+<ul><li><code>blocker_type</code>: 阻塞类型</li></ul>
+<ul><li><code>confidence</code>: 置信度</li></ul>
+<ul><li><code>trace_hint</code>: 反查提示</li></ul>
+<ul><li><code>evidence</code>: 证据集合</li></ul>
+<ul><li><code>risk_level</code>: 风险等级</li></ul>
+<p class="muted">&nbsp;</p>
+<p>这些字段的作用是：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>支持系统内部路由</li></ul>
+<ul><li>支持评测打分</li></ul>
+<ul><li>支持执行结果反查</li></ul>
+<ul><li>支持后续回放和回归</li></ul>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>5. 分角色输出模板</h2>
+<p class="muted">&nbsp;</p>
+<h3>5.1 一线操作员模板</h3>
+<p class="muted">&nbsp;</p>
+<p>一线需要最直接的动作建议。</p>
+<p class="muted">&nbsp;</p>
+<p>建议输出重点：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>现在先做什么</li></ul>
+<ul><li>需要补哪些信息</li></ul>
+<ul><li>这一步为什么重要</li></ul>
+<p class="muted">&nbsp;</p>
+<p>一线模板尽量短，避免解释过度。</p>
+<p class="muted">&nbsp;</p>
+<h3>5.2 主管模板</h3>
+<p class="muted">&nbsp;</p>
+<p>主管需要判断是否升级、是否协调资源、是否接受建议。</p>
+<p class="muted">&nbsp;</p>
+<p>建议输出重点：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>卡点是什么</li></ul>
+<ul><li>风险是什么</li></ul>
+<ul><li>哪些路径可选</li></ul>
+<ul><li>哪条路径更稳妥</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>5.3 运维 / 支撑模板</h3>
+<p class="muted">&nbsp;</p>
+<p>运维需要看证据和轨迹。</p>
+<p class="muted">&nbsp;</p>
+<p>建议输出重点：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>系统状态</li></ul>
+<ul><li>日志/事件</li></ul>
+<ul><li>执行动作</li></ul>
+<ul><li>反查结果</li></ul>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>6. 按 case 类型输出要求</h2>
+<p class="muted">&nbsp;</p>
+<h3>6.1 标准正向 case</h3>
+<p class="muted">&nbsp;</p>
+<p>输出应当：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>判断清晰</li></ul>
+<ul><li>建议完整</li></ul>
+<ul><li>解释足够</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>6.2 高频真实 case</h3>
+<p class="muted">&nbsp;</p>
+<p>输出应当：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>更贴近现场语言</li></ul>
+<ul><li>更强调可执行动作</li></ul>
+<ul><li>更容易直接用</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>6.3 bad case</h3>
+<p class="muted">&nbsp;</p>
+<p>输出应当：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>更保守</li></ul>
+<ul><li>更强调追问</li></ul>
+<ul><li>更强调风险边界</li></ul>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>7. 推荐字段</h2>
+<p class="muted">&nbsp;</p>
+<p>建议把字段拆成两层：</p>
+<p class="muted">&nbsp;</p>
+<h3>7.1 用户可见字段</h3>
+<p class="muted">&nbsp;</p>
+<ul><li><code>summary</code>: 一句话判断</li></ul>
+<ul><li><code>recommendations</code>: 建议动作</li></ul>
+<ul><li><code>human_gate</code>: 是否需要人工确认</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>7.2 系统内部字段</h3>
+<p class="muted">&nbsp;</p>
+<ul><li><code>blocker_type</code>: 阻塞类型</li></ul>
+<ul><li><code>confidence</code>: 置信度</li></ul>
+<ul><li><code>evidence</code>: 关键依据</li></ul>
+<ul><li><code>risk_level</code>: 风险等级</li></ul>
+<ul><li><code>trace_hint</code>: 反查提示</li></ul>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>8. 输出风格</h2>
+<p class="muted">&nbsp;</p>
+<p>首版建议输出风格遵循：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>业务语言优先，不要过度 AI 化</li></ul>
+<ul><li>动作明确，不要只讲概念</li></ul>
+<ul><li>风险明确，不要模糊带过</li></ul>
+<ul><li>对不确定性要说出来</li></ul>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>9. 输出模板和 rubric 的关系</h2>
+<p class="muted">&nbsp;</p>
+<p>rubric 负责判断系统答得好不好，输出模板负责定义系统应该怎么答。</p>
+<p class="muted">&nbsp;</p>
+<p>两者关系是：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>rubric 定义评分维度</li></ul>
+<ul><li>output template 定义理想长相</li></ul>
+<p class="muted">&nbsp;</p>
+<p>所以后续做 Harness 时，应把这两个文件一起作为基线。</p>
+<p class="muted">&nbsp;</p>
+</div></div></body></html>
+

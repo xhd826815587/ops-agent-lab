@@ -253,6 +253,7 @@
 <ol><li>系统执行结果反查</li></ol>
 <ul><li>查日志、查 WMS 动作、查任务状态变化</li></ul>
 <ul><li>判断建议是否被执行、执行了哪条、结果如何</li></ul>
+<ul><li>在当前没有真实 WMS 的阶段，优先通过 mock service / simulation layer / event record 来完成反查验证</li></ul>
 <p class="muted">&nbsp;</p>
 <ol><li>系统沉淀案例</li></ol>
 <ul><li>把真实执行结果写回 case 资产</li></ul>
@@ -281,6 +282,7 @@
 <ul><li>能解释建议依据</li></ul>
 <ul><li>能支持人工确认</li></ul>
 <ul><li>能支持系统层反查</li></ul>
+<ul><li>在缺少真实 WMS 时，能通过 mock service 仍然完成闭环验证</li></ul>
 <p class="muted">&nbsp;</p>
 <p>后置能力：</p>
 <p class="muted">&nbsp;</p>
@@ -429,7 +431,11 @@
 <p class="muted">&nbsp;</p>
 <ul><li>[产品定义与 PRD 初稿 v0.1](D:/project/ops-agent-lab/docs/product_prd_v0.1.md)</li></ul>
 <ul><li>[Case、Bad Case 与测试集策略 v0.1](D:/project/ops-agent-lab/eval/case_strategy_v0.1.md)</li></ul>
+<ul><li>[Case 评分 Rubric v0.1](D:/project/ops-agent-lab/eval/rubric_v0.1.md)</li></ul>
+<ul><li>[输出卡片模板 v0.1](D:/project/ops-agent-lab/cases/output_templates_v0.1.md)</li></ul>
 <ul><li>[交互方式与 Agent 协作方式分析 v0.1](D:/project/ops-agent-lab/architecture/interaction_and_protocol_v0.1.md)</li></ul>
+<ul><li>[Harness 设计文档 v0.1](D:/project/ops-agent-lab/architecture/harness_design_v0.1.md)</li></ul>
+<ul><li>[Harness Schemas v0.1](D:/project/ops-agent-lab/architecture/harness_schemas_v0.1.md)</li></ul>
 <ul><li>[Seed Cases v0.1](D:/project/ops-agent-lab/cases/seed_cases_v0.1.md)</li></ul>
 <p class="muted">&nbsp;</p>
 <h3>5.3 当前关系</h3>
@@ -439,8 +445,12 @@
 <ul><li><code>prd_master_v0.1.md</code> 作为唯一主产品基线</li></ul>
 <ul><li><code>product_prd_v0.1.md</code> 作为前期探索稿，后续内容逐步吸收到主 PRD</li></ul>
 <ul><li><code>case_strategy_v0.1.md</code> 负责说明 case 方法论</li></ul>
+<ul><li><code>rubric_v0.1.md</code> 负责定义评分口径</li></ul>
 <ul><li><code>seed_cases_v0.1.md</code> 负责承载真实 case 资产</li></ul>
+<ul><li><code>output_templates_v0.1.md</code> 负责定义用户侧与系统侧输出结构</li></ul>
 <ul><li><code>interaction_and_protocol_v0.1.md</code> 负责承载交互与协作选型</li></ul>
+<ul><li><code>harness_design_v0.1.md</code> 负责承载 Harness 总体设计</li></ul>
+<ul><li><code>harness_schemas_v0.1.md</code> 负责固定 Harness 输入输出 schema</li></ul>
 <p class="muted">&nbsp;</p>
 <p>也就是说：</p>
 <p class="muted">&nbsp;</p>
@@ -453,23 +463,11 @@
 <p class="muted">&nbsp;</p>
 <p>当前建议后续按下面顺序推进：</p>
 <p class="muted">&nbsp;</p>
-<ol><li>过一遍主 PRD 结构</li></ol>
-<p>   目标：确认这份文档的章节框架是不是合理</p>
-<p class="muted">&nbsp;</p>
-<ol><li>正式写主 PRD v1 第一轮内容</li></ol>
-<p>   重点先写：</p>
-<ul><li>产品背景与目标</li></ul>
-<ul><li>产品边界</li></ul>
-<ul><li>主场景定义</li></ul>
-<ul><li>用户与角色</li></ul>
-<ul><li>痛点</li></ul>
-<ul><li>核心流程</li></ul>
-<p class="muted">&nbsp;</p>
-<ol><li>再补交互、能力、风控、MVP</li></ol>
-<p class="muted">&nbsp;</p>
-<ol><li>再补版本记录和引用支撑文档</li></ol>
-<p class="muted">&nbsp;</p>
-<ol><li>与此同时，种子 case 持续增长，但不抢主 PRD 主线</li></ol>
+<ol><li>继续细化 Harness 输入输出规范</li></ol>
+<ol><li>把 case / mock service / trace / report schema 固定下来</li></ol>
+<ol><li>基于 schema 进入 CLI runner 设计</li></ol>
+<ol><li>同步扩写 case 资产与回归集</li></ol>
+<ol><li>再进入 MVP 实现准备</li></ol>
 <p class="muted">&nbsp;</p>
 <hr class="hr">
 <p class="muted">&nbsp;</p>
@@ -498,31 +496,27 @@
 <p class="muted">&nbsp;</p>
 <h2>8. 本轮输出结论</h2>
 <p class="muted">&nbsp;</p>
-<p>本轮的结论不是“PRD 已经写完”，而是：</p>
+<p>本轮的结论不是“项目已经做完”，而是：</p>
 <p class="muted">&nbsp;</p>
-<ol><li>现在应该进入正式写主 PRD 的阶段。</li></ol>
+<ol><li>主 PRD 第一轮正文已经完成。</li></ol>
 <ol><li>当前不建议把 PRD 拆成多个并行主文档。</li></ol>
-<ol><li>当前适合维护一个主 PRD 大文档，并通过 Git 做版本化管理。</li></ol>
-<ol><li>现有 case、评测、交互分析文档已经足够支撑主 PRD 起草。</li></ol>
+<ol><li>当前已经形成 <code>PRD -> case -> rubric -> output template -> harness -> schema</code> 的连续主线。</li></ol>
+<ol><li>接下来最适合从设计文档进入结构规范和实现准备。</li></ol>
 <p class="muted">&nbsp;</p>
 <hr class="hr">
 <p class="muted">&nbsp;</p>
 <h2>9. 下一步动作</h2>
 <p class="muted">&nbsp;</p>
-<p>下一步建议直接开始写：</p>
+<p>下一步建议直接开始：</p>
 <p class="muted">&nbsp;</p>
-<p><strong>主 PRD v1 第一轮正文</strong></p>
+<p><strong>Harness schema 实例化与 CLI runner 设计</strong></p>
 <p class="muted">&nbsp;</p>
-<p>优先写的 6 个模块建议是：</p>
+<p>优先顺序建议是：</p>
 <p class="muted">&nbsp;</p>
-<ol><li>产品背景与目标</li></ol>
-<ol><li>产品边界与非目标</li></ol>
-<ol><li>主场景定义</li></ol>
-<ol><li>用户与角色</li></ol>
-<ol><li>现状流程与核心痛点</li></ol>
-<ol><li>核心交互流程</li></ol>
-<p class="muted">&nbsp;</p>
-<p>等这 6 块写稳后，再继续往能力、风控、MVP、评测关系上压。</p>
+<ol><li>固定 structured case 示例</li></ol>
+<ol><li>固定 mock service 示例</li></ol>
+<ol><li>固定 trace / report 示例</li></ol>
+<ol><li>再进入 CLI runner 输入输出设计</li></ol>
 <p class="muted">&nbsp;</p>
 </div></div></body></html>
 

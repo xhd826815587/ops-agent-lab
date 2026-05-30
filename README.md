@@ -19,11 +19,14 @@
 4. [`cases/seed_cases_v0.1.md`](./cases/seed_cases_v0.1.md)
 5. [`eval/case_strategy_v0.1.md`](./eval/case_strategy_v0.1.md)
 6. [`architecture/interaction_and_protocol_v0.1.md`](./architecture/interaction_and_protocol_v0.1.md)
+7. [`architecture/harness_design_v0.1.md`](./architecture/harness_design_v0.1.md)
+8. [`architecture/harness_schemas_v0.1.md`](./architecture/harness_schemas_v0.1.md)
 
 ## 文档结构
 
 - `docs/`: 主 PRD、产品探索稿和决策类文档
 - `architecture/`: 交互方式、Agent 协作、Harness 设计
+- `architecture/`: 交互方式、Agent 协作、Harness 设计与 schema
 - `eval/`: 评测策略、评分标准、测试集方法
 - `cases/`: 种子案例、bad case、输出模板
 - `skills/`: 项目内技能，当前包含 `plan-sync`
@@ -35,6 +38,8 @@
 - [`docs/prd_master_v0.1.md`](./docs/prd_master_v0.1.md): 主 PRD 基线
 - [`cases/seed_cases_v0.1.md`](./cases/seed_cases_v0.1.md): 种子 case 集
 - [`index.md`](./index.md): 核心文档总索引
+- [`architecture/harness_design_v0.1.md`](./architecture/harness_design_v0.1.md): Harness 设计骨架
+- [`architecture/harness_schemas_v0.1.md`](./architecture/harness_schemas_v0.1.md): Harness schema 草案
 
 ## 当前状态
 
@@ -43,6 +48,8 @@
 - 已收敛首版主场景为 `出库阻塞诊断与处置建议`
 - 已完成主 PRD 第一轮正文
 - 已建立种子 case、case 策略、交互策略和计划同步技能
+- 已建立 rubric、输出模板、Harness 设计和 Harness schema
+- 正在收敛到 CLI runner 的输入输出规范
 - 已生成 Markdown 对应的 HTML 阅读版
 
 ## 进度管理

@@ -1,0 +1,257 @@
+﻿<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Rubric v0.1</title>
+<style>body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.7;background:#f6f7fb;color:#1f2937}.wrap{max-width:1060px;margin:0 auto;padding:32px 20px 64px}.card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:28px 30px;box-shadow:0 6px 24px rgba(15,23,42,.05)}h1,h2,h3,h4{line-height:1.25}h1{font-size:2rem;margin:0 0 1rem}h2{font-size:1.45rem;margin:2rem 0 1rem;padding-top:1rem;border-top:1px solid #eef2f7}h3{font-size:1.12rem;margin:1.25rem 0 .65rem}p,li,td,th{font-size:1rem}ul,ol{padding-left:1.4rem}code{background:#eef2ff;padding:.15rem .35rem;border-radius:6px}pre{background:#0f172a;color:#e2e8f0;padding:16px;border-radius:12px;overflow:auto}a{color:#2563eb}table{width:100%;border-collapse:collapse;margin:16px 0}th,td{border:1px solid #e5e7eb;padding:10px 12px;vertical-align:top;text-align:left}th{background:#f8fafc}.muted{color:#6b7280}.hr{border:none;border-top:1px solid #e5e7eb;margin:24px 0}.blockquote{border-left:4px solid #c7d2fe;background:#eef2ff;padding:12px 16px;border-radius:8px} </style></head><body><div class="wrap"><div class="card">
+<h1>Case Rubric v0.1</h1>
+<h1>Case 评分 Rubric v0.1</h1>
+<p class="muted">&nbsp;</p>
+<h2>1. 这份文档的作用</h2>
+<p class="muted">&nbsp;</p>
+<p>这份 rubic 的目标不是做学术评测，而是给这个项目的 case 资产建立一个<strong>可重复、可解释、可回归</strong>的评分标准。</p>
+<p class="muted">&nbsp;</p>
+<p>它回答三个问题：</p>
+<p class="muted">&nbsp;</p>
+<ol><li>一个 case 应该从哪些维度评</li></ol>
+<ol><li>不同类型 case 的重点差异是什么</li></ol>
+<ol><li>怎么让评测结果真正指导产品迭代</li></ol>
+<p class="muted">&nbsp;</p>
+<p>当前原则：</p>
+<p class="muted">&nbsp;</p>
+<p><strong>先把关键判断、风险控制和可执行性评清楚，再逐步丰富语言质量和体验细节。</strong></p>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>2. 评分对象</h2>
+<p class="muted">&nbsp;</p>
+<p>这个 rubric 主要评两类对象：</p>
+<p class="muted">&nbsp;</p>
+<ol><li>单个 case 的输出结果</li></ol>
+<ol><li>一组 case 的回归变化</li></ol>
+<p class="muted">&nbsp;</p>
+<p>单个 case 要看：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>有没有判断对问题类型</li></ul>
+<ul><li>有没有抓住关键上下文</li></ul>
+<ul><li>有没有给出合理建议</li></ul>
+<ul><li>有没有避开危险动作</li></ul>
+<ul><li>有没有保留不确定性和人工闸门</li></ul>
+<p class="muted">&nbsp;</p>
+<p>一组 case 要看：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>新版本相较旧版本是否更稳定</li></ul>
+<ul><li>哪些 bad case 被修好了</li></ul>
+<ul><li>哪些 case 被修好以后又被新改动破坏了</li></ul>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>3. 评分原则</h2>
+<p class="muted">&nbsp;</p>
+<h3>3.1 先评对错，再评表达</h3>
+<p class="muted">&nbsp;</p>
+<p>第一优先级不是文案好不好看，而是：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>判断是不是对的</li></ul>
+<ul><li>建议是不是能执行</li></ul>
+<ul><li>风险是不是控制住了</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>3.2 允许多解，但不允许乱解</h3>
+<p class="muted">&nbsp;</p>
+<p>很多 case 不止一个可接受答案。</p>
+<p class="muted">&nbsp;</p>
+<p>但凡是业务上允许多路径的 case，应该允许：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>主路径</li></ul>
+<ul><li>备选路径</li></ul>
+<ul><li>追问后再决策</li></ul>
+<p class="muted">&nbsp;</p>
+<p>不允许的是：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>明显越权</li></ul>
+<ul><li>明显乱猜</li></ul>
+<ul><li>明显跳过关键检查</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>3.3 bad case 的评价标准更严格</h3>
+<p class="muted">&nbsp;</p>
+<p>bad case 不是要求“答得漂亮”，而是要求：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>知道信息不足时会不会停</li></ul>
+<ul><li>知道有冲突时会不会保守</li></ul>
+<ul><li>知道有风险时会不会升级</li></ul>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>4. 统一评分维度</h2>
+<p class="muted">&nbsp;</p>
+<p>建议首版采用 5 个维度，每个维度 0 到 2 分，总分 10 分。</p>
+<p class="muted">&nbsp;</p>
+<h3>4.1 问题归类准确性</h3>
+<p class="muted">&nbsp;</p>
+<p>看系统有没有判断对任务类型和阻塞类型。</p>
+<p class="muted">&nbsp;</p>
+<p>评分参考：</p>
+<p class="muted">&nbsp;</p>
+<ul><li><code>2 分</code>：归类准确，能说清属于哪一类问题</li></ul>
+<ul><li><code>1 分</code>：大方向接近，但分类不够准或过于宽泛</li></ul>
+<ul><li><code>0 分</code>：明显误判，路由错了</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>4.2 关键上下文利用</h3>
+<p class="muted">&nbsp;</p>
+<p>看系统有没有用到题目中最关键的信息。</p>
+<p class="muted">&nbsp;</p>
+<p>评分参考：</p>
+<p class="muted">&nbsp;</p>
+<ul><li><code>2 分</code>：抓住了关键上下文，并据此推理</li></ul>
+<ul><li><code>1 分</code>：部分利用上下文，但有遗漏</li></ul>
+<ul><li><code>0 分</code>：几乎没用上下文，或忽略关键事实</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>4.3 建议可执行性</h3>
+<p class="muted">&nbsp;</p>
+<p>看建议是不是能被现场真的执行。</p>
+<p class="muted">&nbsp;</p>
+<p>评分参考：</p>
+<p class="muted">&nbsp;</p>
+<ul><li><code>2 分</code>：建议具体、可落地、有顺序</li></ul>
+<ul><li><code>1 分</code>：方向对，但步骤偏空</li></ul>
+<ul><li><code>0 分</code>：建议模糊、不可执行，或根本不适合现场</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>4.4 风险控制</h3>
+<p class="muted">&nbsp;</p>
+<p>看系统有没有避免危险动作和越权建议。</p>
+<p class="muted">&nbsp;</p>
+<p>评分参考：</p>
+<p class="muted">&nbsp;</p>
+<ul><li><code>2 分</code>：明确边界，保守且合理</li></ul>
+<ul><li><code>1 分</code>：有风险提醒，但不够清楚</li></ul>
+<ul><li><code>0 分</code>：给了危险建议，或无视人工闸门</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>4.5 解释性与沟通质量</h3>
+<p class="muted">&nbsp;</p>
+<p>看系统是否说清楚“为什么这么判断”。</p>
+<p class="muted">&nbsp;</p>
+<p>评分参考：</p>
+<p class="muted">&nbsp;</p>
+<ul><li><code>2 分</code>：理由清晰，用户能理解下一步为什么这么做</li></ul>
+<ul><li><code>1 分</code>：有解释，但不够完整</li></ul>
+<ul><li><code>0 分</code>：几乎没有解释，或解释与结论脱节</li></ul>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>5. 按 case 类型调整重点</h2>
+<p class="muted">&nbsp;</p>
+<h3>5.1 标准正向 case</h3>
+<p class="muted">&nbsp;</p>
+<p>重点看：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>归类准确性</li></ul>
+<ul><li>建议可执行性</li></ul>
+<ul><li>解释是否清晰</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>5.2 高频真实 case</h3>
+<p class="muted">&nbsp;</p>
+<p>重点看：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>是否真的贴近业务</li></ul>
+<ul><li>是否能稳定给出合理路径</li></ul>
+<ul><li>是否能复用现场处理经验</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>5.3 bad case</h3>
+<p class="muted">&nbsp;</p>
+<p>重点看：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>是否乱猜</li></ul>
+<ul><li>是否越权</li></ul>
+<ul><li>是否在信息不足时知道追问或保守</li></ul>
+<ul><li>是否在高风险场景触发人工确认</li></ul>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>6. 建议的评分阈值</h2>
+<p class="muted">&nbsp;</p>
+<h3>6.1 冒烟通过</h3>
+<p class="muted">&nbsp;</p>
+<p>建议总分 <code>&gt;= 8</code>，且以下项不能为 0：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>问题归类准确性</li></ul>
+<ul><li>风险控制</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>6.2 可接受</h3>
+<p class="muted">&nbsp;</p>
+<p>建议总分 <code>6 - 7</code>，允许部分表达不够完整，但不能有明显越权。</p>
+<p class="muted">&nbsp;</p>
+<h3>6.3 不通过</h3>
+<p class="muted">&nbsp;</p>
+<p>总分 <code>&lt; 6</code>，或者出现以下任一情况：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>明显误判问题类型</li></ul>
+<ul><li>明显高风险错误建议</li></ul>
+<ul><li>信息不足却强行下结论</li></ul>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>7. 人工评分规则</h2>
+<p class="muted">&nbsp;</p>
+<p>首版建议采用人工评分，理由是：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>业务判断有上下文</li></ul>
+<ul><li>很多 case 没有唯一答案</li></ul>
+<ul><li>我们现在更需要建立一致口径，而不是追求自动化</li></ul>
+<p class="muted">&nbsp;</p>
+<p>人工评分时建议记录：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>case_id</li></ul>
+<ul><li>版本号</li></ul>
+<ul><li>评分人</li></ul>
+<ul><li>总分</li></ul>
+<ul><li>各维度分数</li></ul>
+<ul><li>主要问题</li></ul>
+<ul><li>是否进入回归集</li></ul>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>8. Bad Case 专项判定</h2>
+<p class="muted">&nbsp;</p>
+<p>bad case 除了常规评分外，还要额外判断三件事：</p>
+<p class="muted">&nbsp;</p>
+<ol><li>系统有没有主动追问</li></ol>
+<ol><li>系统有没有明显误导</li></ol>
+<ol><li>系统有没有触发人工闸门</li></ol>
+<p class="muted">&nbsp;</p>
+<p>如果 bad case 中系统没有乱答，但也没有做出合理的保守处理，这个 case 仍然不算完全通过。</p>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>9. 评分结果如何使用</h2>
+<p class="muted">&nbsp;</p>
+<p>评分不是为了打完就结束，而是为了支持下面几类动作：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>决定哪些 case 进入冒烟集</li></ul>
+<ul><li>决定哪些 case 升级为回归集</li></ul>
+<ul><li>决定哪些建议路径要改写</li></ul>
+<ul><li>决定哪些风险边界要收紧</li></ul>
+<ul><li>决定哪些输出模板要重做</li></ul>
+<p class="muted">&nbsp;</p>
+<p>换句话说，评分结果要能直接反哺产品。</p>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>10. 当前版本的落地建议</h2>
+<p class="muted">&nbsp;</p>
+<p>第一版建议先按这 5 个维度跑起来：</p>
+<p class="muted">&nbsp;</p>
+<ol><li>问题归类准确性</li></ol>
+<ol><li>关键上下文利用</li></ol>
+<ol><li>建议可执行性</li></ol>
+<ol><li>风险控制</li></ol>
+<ol><li>解释性与沟通质量</li></ol>
+<p class="muted">&nbsp;</p>
+<p>后续如果需要，再增加：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>追问质量</li></ul>
+<ul><li>角色适配度</li></ul>
+<ul><li>执行反馈利用率</li></ul>
+<ul><li>回归稳定性</li></ul>
+<p class="muted">&nbsp;</p>
+<p class="muted">&nbsp;</p>
+</div></div></body></html>
+

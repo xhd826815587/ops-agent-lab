@@ -1,4 +1,4 @@
-# Project Plan v0.2
+﻿# Project Plan v0.2
 
 ## 1. 这份文件的作用
 
@@ -32,23 +32,29 @@
 - HTML 阅读版生成并可浏览器打开
 - 主 PRD 第 4.1 节 `产品背景与项目目标` 初稿完成
 - 主 PRD 第 4.2 - 4.14 节正式正文完成
+- 主 PRD 补充 mock service 版系统层反查说明
 - 文档总索引 `index.md` 创建
 - `index.md` 升级为带更新时间和变更摘要的目录面板
+- `eval/rubric_v0.1.md` 创建
+- `cases/output_templates_v0.1.md` 创建
+- `cases/output_templates_v0.1.md` 调整为用户层 / 系统层双层结构
+- `architecture/harness_design_v0.1.md` 创建
+- `architecture/harness_design_v0.1.md` 细化为记忆 / 上下文 / 知识库 / 权限 / trace / 版本治理结构
+- `architecture/harness_schemas_v0.1.md` 创建
+- `architecture/harness_schemas_v0.1.md` 创建
 
 ### 进行中
 
 - 核心文档与支持文档关系固化
-- 开始进入 case 评分 rubric 与输出模板准备
 - 反馈闭环设计补充
+- mock service / simulation layer 设计补充
+- 输出模板用户侧信息压缩优化
+- Harness schema 实例化准备
 
 ### 待完成
 
-- 主 PRD 正文第一轮
-- case 评分 rubric
-- 输出卡片模板
-- Harness 设计文档
+- CLI runner 输入输出设计
 - 迭代节奏与版本记录机制
-
 ---
 
 ## 3. 项目总阶段
@@ -120,7 +126,7 @@
 
 状态：
 
-- 待开始正式展开
+- 进行中：输出模板已建立，后续继续细化角色化展示
 
 ### Phase 4：评测与 Harness 设计
 
@@ -133,11 +139,12 @@
 
 - rubric v1
 - Harness 设计稿
+- Harness schemas
 - 测试集分层方案
 
 状态：
 
-- 待开始正式展开
+- 进行中：rubric、output template、harness 设计初稿已建立，准备进入 schema 细化
 
 ### Phase 5：MVP 设计与实现准备
 
@@ -161,13 +168,11 @@
 
 后续严格按这个顺序推进：
 
-1. 完善 `plan.md`
-2. 进入主 PRD 第一轮正文
-3. 补充 case 资产
-4. 编写 case 评分 rubric
-5. 设计输出卡片模板
-6. 设计 Harness
-7. 收敛 MVP
+1. 细化 Harness 输入输出规范
+2. 定义 structured case / mock / trace / report schema
+3. 准备 CLI runner 输入输出设计
+4. 扩写 case 资产与回归集
+5. 收敛 MVP
 
 也就是说：
 
@@ -260,6 +265,12 @@
 
 - 不同 case 的目标输出卡片模板
 
+#### 4. `architecture/harness_schemas_v0.1.md`
+
+作用：
+
+- 固定 Harness 的 case / mock / trace / report schema
+
 ---
 
 ## 6. 文档关系
@@ -288,6 +299,9 @@
 
 - `architecture/harness_design_v0.1.md`
   -> 定义怎么回放、回归、验证
+
+- `architecture/harness_schemas_v0.1.md`
+  -> 定义 Harness 输入输出结构
 
 ---
 
@@ -329,7 +343,7 @@
 
 下一步建议：
 
-1. 先由你审核 `docs/prd_master_v0.1.md` 的第一轮正文
-2. 我们根据你的反馈再收口边界和措辞
-3. 随后开始 `case 评分 rubric` 与 `输出模板` 的细化
-4. 同时遵守“每完成一个节点就更新 `plan.md`”的规则
+1. 继续细化 Harness 的输入输出规范
+2. 定义 structured case schema
+3. 定义 mock service schema
+4. 再进入 CLI runner 的设计

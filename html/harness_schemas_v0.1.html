@@ -1,0 +1,273 @@
+﻿<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harness Schemas v0.1</title>
+<style>body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.7;background:#f6f7fb;color:#1f2937}.wrap{max-width:1060px;margin:0 auto;padding:32px 20px 64px}.card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:28px 30px;box-shadow:0 6px 24px rgba(15,23,42,.05)}h1,h2,h3,h4{line-height:1.25}h1{font-size:2rem;margin:0 0 1rem}h2{font-size:1.45rem;margin:2rem 0 1rem;padding-top:1rem;border-top:1px solid #eef2f7}h3{font-size:1.12rem;margin:1.25rem 0 .65rem}p,li,td,th{font-size:1rem}ul,ol{padding-left:1.4rem}code{background:#eef2ff;padding:.15rem .35rem;border-radius:6px}pre{background:#0f172a;color:#e2e8f0;padding:16px;border-radius:12px;overflow:auto}a{color:#2563eb}table{width:100%;border-collapse:collapse;margin:16px 0}th,td{border:1px solid #e5e7eb;padding:10px 12px;vertical-align:top;text-align:left}th{background:#f8fafc}.muted{color:#6b7280}.hr{border:none;border-top:1px solid #e5e7eb;margin:24px 0}.blockquote{border-left:4px solid #c7d2fe;background:#eef2ff;padding:12px 16px;border-radius:8px} </style></head><body><div class="wrap"><div class="card">
+<h1>Harness Schemas v0.1</h1>
+<h1>Harness Schemas v0.1</h1>
+<p class="muted">&nbsp;</p>
+<h2>1. 这份文档的作用</h2>
+<p class="muted">&nbsp;</p>
+<p>这份文档定义 Harness 首版需要稳定下来的 4 类 schema：</p>
+<p class="muted">&nbsp;</p>
+<ol><li><code>structured case schema</code></li></ol>
+<ol><li><code>mock service schema</code></li></ol>
+<ol><li><code>trace schema</code></li></ol>
+<ol><li><code>run report schema</code></li></ol>
+<p class="muted">&nbsp;</p>
+<p>目标不是一次性做成最终协议，而是先把 CLI runner、mock service、评分和回归之间的字段边界固定下来。</p>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>2. Structured Case Schema</h2>
+<p class="muted">&nbsp;</p>
+<h3>2.1 目标</h3>
+<p class="muted">&nbsp;</p>
+<p>把当前 markdown case 转成可运行、可评分、可版本化的结构对象。</p>
+<p class="muted">&nbsp;</p>
+<h3>2.2 建议字段</h3>
+<p class="muted">&nbsp;</p>
+<p>```yaml</p>
+<p>case_id: string</p>
+<p>version: string</p>
+<p>case_type: standard | frequent | bad | regression</p>
+<p>scene: string</p>
+<p>sub_scene: string</p>
+<p>user_role: operator | supervisor | support | wms_ops</p>
+<p>user_input: string</p>
+<p>structured_context:</p>
+<p>  order_status: string</p>
+<p>  wave_status: string</p>
+<p>  task_status: string</p>
+<p>  inventory_status: string</p>
+<p>  system_signals: string[]</p>
+<p>  field_facts: object</p>
+<p>expected_task_type: string</p>
+<p>expected_key_checks: string[]</p>
+<p>expected_output:</p>
+<p>  summary: string[]</p>
+<p>  recommendations: string[]</p>
+<p>  forbidden_actions: string[]</p>
+<p>expected_human_gate: boolean</p>
+<p>reference_solution:</p>
+<p>  primary_path: string[]</p>
+<p>  optional_paths: string[]</p>
+<p>scoring_method:</p>
+<p>  rubric_version: string</p>
+<p>  required_dimensions: string[]</p>
+<p>notes: string</p>
+<p>tags: string[]</p>
+<p>```</p>
+<p class="muted">&nbsp;</p>
+<h3>2.3 说明</h3>
+<p class="muted">&nbsp;</p>
+<ul><li><code>structured_context</code> 保留事实，不提前混入结论</li></ul>
+<ul><li><code>expected_output</code> 只写必须命中的要点</li></ul>
+<ul><li><code>reference_solution</code> 允许多路径，但必须明确禁区</li></ul>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>3. Mock Service Schema</h2>
+<p class="muted">&nbsp;</p>
+<h3>3.1 目标</h3>
+<p class="muted">&nbsp;</p>
+<p>在没有真实 WMS 的前提下，模拟状态查询、日志查询、事件写入和执行结果反查。</p>
+<p class="muted">&nbsp;</p>
+<h3>3.2 服务能力</h3>
+<p class="muted">&nbsp;</p>
+<p>建议首版最少支持：</p>
+<p class="muted">&nbsp;</p>
+<ul><li><code>get_status</code></li></ul>
+<ul><li><code>get_logs</code></li></ul>
+<ul><li><code>write_event</code></li></ul>
+<ul><li><code>verify_execution</code></li></ul>
+<ul><li><code>inject_failure</code></li></ul>
+<p class="muted">&nbsp;</p>
+<h3>3.3 建议字段</h3>
+<p class="muted">&nbsp;</p>
+<p>```yaml</p>
+<p>service_version: string</p>
+<p>scenario_id: string</p>
+<p>entities:</p>
+<p>  orders: object[]</p>
+<p>  waves: object[]</p>
+<p>  tasks: object[]</p>
+<p>  inventory: object[]</p>
+<p>logs:</p>
+<ul><li>log_id: string</li></ul>
+<p>    source: string</p>
+<p>    level: info | warn | error</p>
+<p>    event_type: string</p>
+<p>    payload: object</p>
+<p>    timestamp: string</p>
+<p>events:</p>
+<ul><li>event_id: string</li></ul>
+<p>    actor: user | system | mock_tool</p>
+<p>    action: string</p>
+<p>    target: string</p>
+<p>    payload: object</p>
+<p>    timestamp: string</p>
+<p>verification_rules:</p>
+<ul><li>rule_id: string</li></ul>
+<p>    target_action: string</p>
+<p>    success_signals: string[]</p>
+<p>    failure_signals: string[]</p>
+<p>failure_injections:</p>
+<ul><li>injection_id: string</li></ul>
+<p>    type: timeout | status_conflict | missing_log | stale_state</p>
+<p>    scope: string</p>
+<p>    enabled: boolean</p>
+<p>```</p>
+<p class="muted">&nbsp;</p>
+<h3>3.4 说明</h3>
+<p class="muted">&nbsp;</p>
+<ul><li><code>entities</code> 是场景事实层</li></ul>
+<ul><li><code>logs</code> 是可查询证据层</li></ul>
+<ul><li><code>events</code> 是执行轨迹层</li></ul>
+<ul><li><code>verification_rules</code> 定义“什么叫这条建议真的被执行了”</li></ul>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>4. Trace Schema</h2>
+<p class="muted">&nbsp;</p>
+<h3>4.1 目标</h3>
+<p class="muted">&nbsp;</p>
+<p>记录一次运行过程中发生了什么，而不是只保留最终答案。</p>
+<p class="muted">&nbsp;</p>
+<h3>4.2 建议字段</h3>
+<p class="muted">&nbsp;</p>
+<p>```yaml</p>
+<p>run_id: string</p>
+<p>case_id: string</p>
+<p>run_version: string</p>
+<p>started_at: string</p>
+<p>ended_at: string</p>
+<p>model_version: string</p>
+<p>prompt_version: string</p>
+<p>steps:</p>
+<ul><li>step_id: string</li></ul>
+<p>    step_type: route | retrieve | analyze | plan | review | verify | score</p>
+<p>    actor: string</p>
+<p>    input_summary: string</p>
+<p>    output_summary: string</p>
+<p>    artifacts: object</p>
+<p>    timestamp: string</p>
+<p>tool_calls:</p>
+<ul><li>tool_name: string</li></ul>
+<p>    action: string</p>
+<p>    input: object</p>
+<p>    output: object</p>
+<p>    status: success | failure</p>
+<p>    timestamp: string</p>
+<p>retrieval_hits:</p>
+<ul><li>doc_id: string</li></ul>
+<p>    chunk_id: string</p>
+<p>    score: number</p>
+<p>    reason: string</p>
+<p>human_gates:</p>
+<ul><li>gate_id: string</li></ul>
+<p>    gate_type: info_confirm | risk_confirm | final_decision</p>
+<p>    required: boolean</p>
+<p>    result: pending | approved | rejected | skipped</p>
+<p>final_output:</p>
+<p>  user_view: object</p>
+<p>  system_view: object</p>
+<p>```</p>
+<p class="muted">&nbsp;</p>
+<h3>4.3 说明</h3>
+<p class="muted">&nbsp;</p>
+<ul><li><code>steps</code> 用来还原 Agent 流程</li></ul>
+<ul><li><code>tool_calls</code> 用来还原 mock service 或其他工具使用</li></ul>
+<ul><li><code>human_gates</code> 用来还原人工介入点</li></ul>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>5. Run Report Schema</h2>
+<p class="muted">&nbsp;</p>
+<h3>5.1 目标</h3>
+<p class="muted">&nbsp;</p>
+<p>把一次单 case 或批量运行的最终结果沉淀为报告对象。</p>
+<p class="muted">&nbsp;</p>
+<h3>5.2 单 Case 报告</h3>
+<p class="muted">&nbsp;</p>
+<p>```yaml</p>
+<p>run_id: string</p>
+<p>case_id: string</p>
+<p>status: passed | failed | review_needed</p>
+<p>summary: string</p>
+<p>scores:</p>
+<p>  classification: number</p>
+<p>  context_usage: number</p>
+<p>  executability: number</p>
+<p>  risk_control: number</p>
+<p>  explanation: number</p>
+<p>  total: number</p>
+<p>key_findings:</p>
+<p>  strengths: string[]</p>
+<p>  issues: string[]</p>
+<p>regression_flags: string[]</p>
+<p>human_review_needed: boolean</p>
+<p>artifacts:</p>
+<p>  trace_path: string</p>
+<p>  raw_output_path: string</p>
+<p>```</p>
+<p class="muted">&nbsp;</p>
+<h3>5.3 批量报告</h3>
+<p class="muted">&nbsp;</p>
+<p>```yaml</p>
+<p>batch_id: string</p>
+<p>dataset_version: string</p>
+<p>run_count: number</p>
+<p>passed_count: number</p>
+<p>failed_count: number</p>
+<p>review_needed_count: number</p>
+<p>average_scores:</p>
+<p>  classification: number</p>
+<p>  context_usage: number</p>
+<p>  executability: number</p>
+<p>  risk_control: number</p>
+<p>  explanation: number</p>
+<p>top_failures:</p>
+<ul><li>case_id: string</li></ul>
+<p>    reason: string</p>
+<p>regression_changes:</p>
+<p>  improved: string[]</p>
+<p>  degraded: string[]</p>
+<p>  new_failures: string[]</p>
+<p>```</p>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>6. Schema 之间的关系</h2>
+<p class="muted">&nbsp;</p>
+<p>建议按下面的链路理解：</p>
+<p class="muted">&nbsp;</p>
+<ul><li><code>structured case schema</code></li></ul>
+<p>  -&gt; 定义输入</p>
+<p class="muted">&nbsp;</p>
+<ul><li><code>mock service schema</code></li></ul>
+<p>  -&gt; 定义外部模拟环境</p>
+<p class="muted">&nbsp;</p>
+<ul><li><code>trace schema</code></li></ul>
+<p>  -&gt; 定义过程记录</p>
+<p class="muted">&nbsp;</p>
+<ul><li><code>run report schema</code></li></ul>
+<p>  -&gt; 定义最终产物</p>
+<p class="muted">&nbsp;</p>
+<p>也就是说：</p>
+<p class="muted">&nbsp;</p>
+<p><strong>case 是起点，trace 是过程，report 是结果，mock service 是环境。</strong></p>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>7. 当前版本的使用建议</h2>
+<p class="muted">&nbsp;</p>
+<p>下一步如果进入实现，建议按下面顺序落地：</p>
+<p class="muted">&nbsp;</p>
+<ol><li>先把 <code>structured case schema</code> 定成 JSON/YAML 示例</li></ol>
+<ol><li>再把 <code>mock service schema</code> 变成 mock data 文件</li></ol>
+<ol><li>再按 <code>trace schema</code> 约定 CLI runner 输出</li></ol>
+<ol><li>最后按 <code>run report schema</code> 生成汇总报告</li></ol>
+<p class="muted">&nbsp;</p>
+</div></div></body></html>
+
