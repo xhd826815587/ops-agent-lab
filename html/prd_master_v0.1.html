@@ -1,0 +1,528 @@
+﻿<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRD Master v0.1</title>
+<style>body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.7;background:#f6f7fb;color:#1f2937}.wrap{max-width:1060px;margin:0 auto;padding:32px 20px 64px}.card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:28px 30px;box-shadow:0 6px 24px rgba(15,23,42,.05)}h1,h2,h3,h4{line-height:1.25}h1{font-size:2rem;margin:0 0 1rem}h2{font-size:1.45rem;margin:2rem 0 1rem;padding-top:1rem;border-top:1px solid #eef2f7}h3{font-size:1.12rem;margin:1.25rem 0 .65rem}p,li,td,th{font-size:1rem}ul,ol{padding-left:1.4rem}code{background:#eef2ff;padding:.15rem .35rem;border-radius:6px}pre{background:#0f172a;color:#e2e8f0;padding:16px;border-radius:12px;overflow:auto}a{color:#2563eb}table{width:100%;border-collapse:collapse;margin:16px 0}th,td{border:1px solid #e5e7eb;padding:10px 12px;vertical-align:top;text-align:left}th{background:#f8fafc}.muted{color:#6b7280}.hr{border:none;border-top:1px solid #e5e7eb;margin:24px 0}.blockquote{border-left:4px solid #c7d2fe;background:#eef2ff;padding:12px 16px;border-radius:8px} </style></head><body><div class="wrap"><div class="card">
+<h1>PRD Master v0.1</h1>
+<h1>主 PRD v0.1</h1>
+<p class="muted">&nbsp;</p>
+<h2>0. 文档说明</h2>
+<p class="muted">&nbsp;</p>
+<p>这份文档是当前项目的<strong>主 PRD</strong>。</p>
+<p class="muted">&nbsp;</p>
+<p>它的职责不是在第一版就把所有细节写满，而是先成为项目的统一产品基线，后续所有内容都围绕它迭代：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>场景定义</li></ul>
+<ul><li>功能边界</li></ul>
+<ul><li>交互方式</li></ul>
+<ul><li>Agent 角色设计</li></ul>
+<ul><li>Harness 设计</li></ul>
+<ul><li>case 资产</li></ul>
+<ul><li>评测策略</li></ul>
+<p class="muted">&nbsp;</p>
+<p>当前阶段采用：</p>
+<p class="muted">&nbsp;</p>
+<p><strong>一个主 PRD 持续迭代 + 多份支撑文档并行补充</strong></p>
+<p class="muted">&nbsp;</p>
+<p>而不是一开始拆成多个独立 PRD。</p>
+<p class="muted">&nbsp;</p>
+<p>这样做的原因是：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>产品边界仍在收敛</li></ul>
+<ul><li>主场景刚刚钉住</li></ul>
+<ul><li>case 与评测资产还在生长</li></ul>
+<ul><li>现在最重要的是维持一个统一的产品对象</li></ul>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>1. 文档状态</h2>
+<p class="muted">&nbsp;</p>
+<ul><li>当前版本：v0.1</li></ul>
+<ul><li>当前目标：确定主 PRD 结构，作为后续写作和版本管理基线</li></ul>
+<ul><li>当前主场景：出库阻塞诊断与处置建议</li></ul>
+<ul><li>当前维护方式：Git 版本管理 + 主文档迭代</li></ul>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>2. 产品一句话定义</h2>
+<p class="muted">&nbsp;</p>
+<p>一个面向仓储运营场景的决策支持产品，帮助一线人员、主管和支撑角色更快、更一致地处理出库阻塞及其相关判断问题。</p>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>3. 为什么现在先做主 PRD</h2>
+<p class="muted">&nbsp;</p>
+<p>当前项目已经完成了几步必要前置：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>确定了主方向不是泛 Agent，而是领域型运营决策产品</li></ul>
+<ul><li>确定了首版主场景是“出库阻塞诊断与处置建议”</li></ul>
+<ul><li>初步建立了种子 case、bad case 和测试集思路</li></ul>
+<ul><li>初步明确了人机交互与 Agent 协作方式</li></ul>
+<p class="muted">&nbsp;</p>
+<p>接下来如果还不收敛到主 PRD，就会出现两个风险：</p>
+<p class="muted">&nbsp;</p>
+<ol><li>内容继续散落</li></ol>
+<p>   PRD、case、架构、评测各写各的，最后不能形成统一产品。</p>
+<p class="muted">&nbsp;</p>
+<ol><li>讨论越来越细，但没有统一基线</li></ol>
+<p>   每次改动都可能改掉前面假设，无法稳定推进。</p>
+<p class="muted">&nbsp;</p>
+<p>所以这份主 PRD 的作用，是把前面的成果正式纳入一个统一产品框架。</p>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>4. 主 PRD 结构草案</h2>
+<p class="muted">&nbsp;</p>
+<p>这份主 PRD 后续建议按以下结构维护。</p>
+<p class="muted">&nbsp;</p>
+<h3>4.1 产品背景与项目目标</h3>
+<p class="muted">&nbsp;</p>
+<p>回答：</p>
+<p class="muted">&nbsp;</p>
+<p>这个项目不是一个“纯聊天助手”，而是一个围绕真实运营场景的“决策支持与处置协同工具”。我们要解决的，不是单个问答，而是在仓储运营过程中，当问题已经发生、流程已经卡住、经验又无法稳定复用时，系统能不能把判断、建议、执行和复盘串成闭环。</p>
+<p class="muted">&nbsp;</p>
+<p>从业务上看，仓储和供应链里的很多问题都有一个共同特点：问题本身并不陌生，但处理过程很依赖经验，且经常分散在不同系统、不同人、不同动作里。比如出库阻塞、状态不一致、任务卡顿、人工审批、异常升级，这些事情大多数不是“完全不知道怎么做”，而是“知道方向，但没有一个稳定、可解释、可追踪的处理方式”。这类问题最适合做成一个可以不断积累案例、不断复用经验的产品。</p>
+<p class="muted">&nbsp;</p>
+<p>从产品上看，这个项目的目标不是先追求“通用 AI 能力”，而是先把一个高频、具体、痛感明显的业务场景做扎实。首版优先围绕“出库阻塞诊断与处置建议”展开，是因为它足够具体，能明确输入、明确判断点、明确建议路径，也能明确结果如何回查。这样做的好处是，后续无论是 PRD、case、评测还是 Harness，都有一个共同的锚点，不会因为场景太大而失焦。</p>
+<p class="muted">&nbsp;</p>
+<p>从训练目标上看，这个项目要帮助我把几件事真正练出来：</p>
+<p class="muted">&nbsp;</p>
+<ol><li>把真实业务问题抽象成产品问题的能力。</li></ol>
+<ol><li>把产品问题拆成可以执行、可以验证、可以回查的流程能力。</li></ol>
+<ol><li>把 case、bad case、测试集和评测体系做成可持续积累的资产能力。</li></ol>
+<ol><li>把 agent、多 agent、工具调用、结果反查、人工闸门这些能力放进一个完整闭环，而不是停留在概念层。</li></ol>
+<p class="muted">&nbsp;</p>
+<p>所以，这个项目的核心目标可以概括成一句话：</p>
+<p><strong>把仓储运营里的真实处置问题，做成一个可解释、可追踪、可评测、可迭代的 Agent 产品样板。</strong></p>
+<p class="muted">&nbsp;</p>
+<h3>4.2 产品边界与非目标</h3>
+<p class="muted">&nbsp;</p>
+<p>回答：</p>
+<p class="muted">&nbsp;</p>
+<p>这个产品第一阶段只解决一个明确的问题域：<strong>仓储出库链路中的阻塞诊断、处置建议和执行反馈闭环</strong>。</p>
+<p class="muted">&nbsp;</p>
+<p>它要做的事情包括：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>识别阻塞属于哪一类：分配、拣货、复核、状态不一致、人工审批、外部系统依赖、异常升级</li></ul>
+<ul><li>帮助用户快速判断先查什么、再查什么、最后怎么处理</li></ul>
+<ul><li>给出可解释的建议，而不是只输出一个黑盒结论</li></ul>
+<ul><li>反查建议是否被执行，以及执行后结果是否真的改善</li></ul>
+<ul><li>把真实执行结果沉淀为案例、回归样本和坏案例</li></ul>
+<p class="muted">&nbsp;</p>
+<p>它不做的事情包括：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>不做全域仓储异常总入口</li></ul>
+<ul><li>不做泛化的客服问答</li></ul>
+<ul><li>不自动替代人的最终责任判断</li></ul>
+<ul><li>不在首版就覆盖所有仓储业务模块</li></ul>
+<ul><li>不追求一开始就接管复杂的跨系统自动执行</li></ul>
+<p class="muted">&nbsp;</p>
+<p>之所以要把边界收得这么紧，是因为这个项目现在最需要的不是“范围大”，而是“问题真、链路清、资产可沉淀”。如果首版就做成一个很大的异常中心，最后很容易出现三个问题：场景太散、知识太虚、评测太难。相反，把出库阻塞这条链路做透，既能验证产品价值，也能把后续扩展到更多场景的底座打出来。</p>
+<p class="muted">&nbsp;</p>
+<h3>4.3 主场景定义</h3>
+<p class="muted">&nbsp;</p>
+<p>回答：</p>
+<p class="muted">&nbsp;</p>
+<p>首版主场景定义为：<strong>出库阻塞诊断与处置建议</strong>。</p>
+<p class="muted">&nbsp;</p>
+<p>典型问题表达通常会是下面几类：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>“这个单为什么还没出？”</li></ul>
+<ul><li>“为什么这批货卡在拣货/复核环节？”</li></ul>
+<ul><li>“系统显示已分配，但现场一直没有动作，怎么查？”</li></ul>
+<ul><li>“这个异常要不要走人工审批，还是先补数据？”</li></ul>
+<ul><li>“这个状态不一致要先修哪一边？”</li></ul>
+<p class="muted">&nbsp;</p>
+<p>这个场景之所以适合做首版，不是因为它最简单，而是因为它最具备“闭环训练价值”。它天然包含了：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>明确的问题输入</li></ul>
+<ul><li>明确的排查路径</li></ul>
+<ul><li>明确的建议输出</li></ul>
+<ul><li>明确的人工确认节点</li></ul>
+<ul><li>明确的系统反查空间</li></ul>
+<ul><li>明确的结果沉淀方式</li></ul>
+<p class="muted">&nbsp;</p>
+<p>所以它非常适合拿来做产品、case、评测和 Harness 的共同主线。</p>
+<p class="muted">&nbsp;</p>
+<h3>4.4 用户与角色</h3>
+<p class="muted">&nbsp;</p>
+<p>回答：</p>
+<p class="muted">&nbsp;</p>
+<p>首版涉及的角色主要有三类：</p>
+<p class="muted">&nbsp;</p>
+<ol><li>一线操作员</li></ol>
+<ul><li>关心“现在该做什么”</li></ul>
+<ul><li>需要最少的判断成本</li></ul>
+<ul><li>更依赖结构化建议和明确动作</li></ul>
+<p class="muted">&nbsp;</p>
+<ol><li>主管 / 班组长</li></ol>
+<ul><li>关心“为什么卡住、是否需要升级、谁来确认”</li></ul>
+<ul><li>需要看到判断依据和风险提示</li></ul>
+<ul><li>负责最终拍板或协调资源</li></ul>
+<p class="muted">&nbsp;</p>
+<ol><li>运维 / 支撑人员</li></ol>
+<ul><li>关心“系统里发生了什么、是否有日志、是否可追踪”</li></ul>
+<ul><li>负责反查、排错、定位系统动作</li></ul>
+<ul><li>更关注执行轨迹和状态变化</li></ul>
+<p class="muted">&nbsp;</p>
+<p>不同角色看到的内容应当不同：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>操作员优先看“建议动作”</li></ul>
+<ul><li>主管优先看“原因解释 + 风险 + 需要确认的点”</li></ul>
+<ul><li>支撑优先看“状态、日志、轨迹、执行证据”</li></ul>
+<p class="muted">&nbsp;</p>
+<p>这意味着产品交互不能只有一个固定输出页，而是要能按角色展示不同层次的信息。</p>
+<p class="muted">&nbsp;</p>
+<h3>4.5 现状流程与核心痛点</h3>
+<p class="muted">&nbsp;</p>
+<p>回答：</p>
+<p class="muted">&nbsp;</p>
+<p>当前的处理方式通常是这样的：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>现场先发现问题</li></ul>
+<ul><li>一线凭经验判断大致原因</li></ul>
+<ul><li>必要时向主管或支撑请教</li></ul>
+<ul><li>再去系统里分散查状态、查日志、查任务</li></ul>
+<ul><li>最后靠人去推动修复、审批或升级</li></ul>
+<p class="muted">&nbsp;</p>
+<p>核心痛点主要有四个：</p>
+<p class="muted">&nbsp;</p>
+<ol><li>判断依赖经验</li></ol>
+<ul><li>同样的问题，不同人给出的顺序和动作不一致</li></ul>
+<ul><li>新人很难独立处理，专家被反复打断</li></ul>
+<p class="muted">&nbsp;</p>
+<ol><li>信息分散</li></ol>
+<ul><li>业务状态、执行日志、审批轨迹、现场动作分散在不同地方</li></ul>
+<ul><li>查问题本身就需要跨多个界面和系统</li></ul>
+<p class="muted">&nbsp;</p>
+<ol><li>结果不可追踪</li></ol>
+<ul><li>现在很多建议只停留在“说过了”</li></ul>
+<ul><li>很少有人系统性地反查“到底有没有执行、执行后有没有用”</li></ul>
+<p class="muted">&nbsp;</p>
+<ol><li>复盘资产缺失</li></ol>
+<ul><li>常见问题反复发生，但没有沉淀成稳定的案例库</li></ul>
+<ul><li>下次再遇到，还是要重新问一遍、查一遍、想一遍</li></ul>
+<p class="muted">&nbsp;</p>
+<p>这也是为什么这个产品必须有“执行结果反查”这一步。没有这一步，就没有真正的闭环。</p>
+<p class="muted">&nbsp;</p>
+<h3>4.6 产品目标与核心价值</h3>
+<p class="muted">&nbsp;</p>
+<p>回答：</p>
+<p class="muted">&nbsp;</p>
+<p>产品目标不是只做“看起来聪明”，而是要改善真实运营表现。</p>
+<p class="muted">&nbsp;</p>
+<p>首版重点改善四类指标：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>处理效率：缩短从发现问题到得到建议的时间</li></ul>
+<ul><li>一致性：减少不同人对同一问题给出完全不同处理路径</li></ul>
+<ul><li>可解释性：让建议背后有理由、有依据、有检查项</li></ul>
+<ul><li>可复盘性：把每次真实处理沉淀成后续可复用资产</li></ul>
+<p class="muted">&nbsp;</p>
+<p>核心价值可以概括为三点：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>对一线来说，减少犹豫和试错</li></ul>
+<ul><li>对主管来说，减少拍脑袋和重复沟通</li></ul>
+<ul><li>对组织来说，把经验沉淀成资产，而不是只停留在个人脑子里</li></ul>
+<p class="muted">&nbsp;</p>
+<p>如果首版能做到“建议更稳定、过程更透明、结果可回查”，这个产品就已经具备非常明确的价值。</p>
+<p class="muted">&nbsp;</p>
+<h3>4.7 核心交互方式</h3>
+<p class="muted">&nbsp;</p>
+<p>回答：</p>
+<p class="muted">&nbsp;</p>
+<p>首版建议采用“轻量工作台 + 结构化结果卡片”的方式，而不是纯 CLI，也不是一上来就做很重的聊天界面。</p>
+<p class="muted">&nbsp;</p>
+<p>交互流程建议如下：</p>
+<p class="muted">&nbsp;</p>
+<ol><li>用户输入问题</li></ol>
+<ul><li>可以是自然语言，也可以是结构化字段</li></ul>
+<ul><li>尽量补充订单号、任务号、库位、状态、时间点等关键信息</li></ul>
+<p class="muted">&nbsp;</p>
+<ol><li>系统进行初步归类</li></ol>
+<ul><li>判断属于哪种阻塞类型</li></ul>
+<ul><li>判断还缺哪些关键上下文</li></ul>
+<p class="muted">&nbsp;</p>
+<ol><li>系统输出处理建议</li></ol>
+<ul><li>给出优先排查项</li></ul>
+<ul><li>给出备选路径</li></ul>
+<ul><li>给出建议背后的依据</li></ul>
+<p class="muted">&nbsp;</p>
+<ol><li>用户或主管确认动作</li></ol>
+<ul><li>决定是否继续、是否升级、是否走人工审批</li></ul>
+<p class="muted">&nbsp;</p>
+<ol><li>系统执行结果反查</li></ol>
+<ul><li>查日志、查 WMS 动作、查任务状态变化</li></ul>
+<ul><li>判断建议是否被执行、执行了哪条、结果如何</li></ul>
+<p class="muted">&nbsp;</p>
+<ol><li>系统沉淀案例</li></ol>
+<ul><li>把真实执行结果写回 case 资产</li></ul>
+<ul><li>形成正例、反例、边界例和回归样本</li></ul>
+<p class="muted">&nbsp;</p>
+<p>这里最关键的是，第 5 步不是附属动作，而是闭环的核心之一。</p>
+<p class="muted">&nbsp;</p>
+<h3>4.8 核心能力范围</h3>
+<p class="muted">&nbsp;</p>
+<p>回答：</p>
+<p class="muted">&nbsp;</p>
+<p>首版系统至少需要具备以下能力：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>问题接入与分类</li></ul>
+<ul><li>关键上下文补全</li></ul>
+<ul><li>诊断建议生成</li></ul>
+<ul><li>建议解释</li></ul>
+<ul><li>人工确认节点</li></ul>
+<ul><li>执行结果反查</li></ul>
+<ul><li>case 沉淀与标注</li></ul>
+<p class="muted">&nbsp;</p>
+<p>首版必须有的能力：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>能区分不同阻塞类型</li></ul>
+<ul><li>能给出至少一条明确建议</li></ul>
+<ul><li>能解释建议依据</li></ul>
+<ul><li>能支持人工确认</li></ul>
+<ul><li>能支持系统层反查</li></ul>
+<p class="muted">&nbsp;</p>
+<p>后置能力：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>更复杂的跨系统自动编排</li></ul>
+<ul><li>更广的场景总入口</li></ul>
+<ul><li>更重的权限和审批联动</li></ul>
+<ul><li>更完整的多 Agent 协议化互操作</li></ul>
+<p class="muted">&nbsp;</p>
+<p>这个阶段不追求“什么都能做”，而是追求“核心链路稳定、可回放、可评测”。</p>
+<p class="muted">&nbsp;</p>
+<h3>4.9 AI / Agent 设计要求</h3>
+<p class="muted">&nbsp;</p>
+<p>回答：</p>
+<p class="muted">&nbsp;</p>
+<p>这里之所以需要 AI / Agent，不是为了炫技，而是因为这个问题天然适合分工。</p>
+<p class="muted">&nbsp;</p>
+<p>建议的分层逻辑是：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>Router：负责问题归类和路由</li></ul>
+<ul><li>Analyst：负责补全上下文、查找关键线索</li></ul>
+<ul><li>Planner：负责形成建议路径</li></ul>
+<ul><li>Reviewer：负责检查建议是否合理、是否有风险</li></ul>
+<ul><li>Verifier：负责执行结果反查</li></ul>
+<p class="muted">&nbsp;</p>
+<p>首版不建议做过重协议化，原因很简单：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>场景还在收敛，协议太重会拖慢验证</li></ul>
+<ul><li>角色边界还会继续调整</li></ul>
+<ul><li>真正重要的是闭环，而不是通信格式本身</li></ul>
+<p class="muted">&nbsp;</p>
+<p>所以首版可以先用结构化任务对象和统一字段传递，等角色和 case 稳定后，再决定哪些地方需要协议升级。</p>
+<p class="muted">&nbsp;</p>
+<h3>4.10 风险控制与人工闸门</h3>
+<p class="muted">&nbsp;</p>
+<p>回答：</p>
+<p class="muted">&nbsp;</p>
+<p>首版必须明确人工闸门，避免系统越权或乱猜。</p>
+<p class="muted">&nbsp;</p>
+<p>以下情况只能给建议，不能自动执行：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>涉及状态变更但证据不足的场景</li></ul>
+<ul><li>涉及审批、释放、冲正等高风险动作的场景</li></ul>
+<ul><li>涉及跨系统一致性未确认的场景</li></ul>
+<p class="muted">&nbsp;</p>
+<p>以下情况必须升级主管：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>多个可能原因并存但证据不充分</li></ul>
+<ul><li>可能影响出库时效或客户承诺</li></ul>
+<ul><li>可能引发错误释放、错误出库、错误回填</li></ul>
+<p class="muted">&nbsp;</p>
+<p>以下情况需要避免系统乱猜：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>上下文缺失过多</li></ul>
+<ul><li>日志与业务状态冲突</li></ul>
+<ul><li>不同路径的证据强度接近</li></ul>
+<p class="muted">&nbsp;</p>
+<p>系统的态度应该是“给出最可信的建议，并明确不确定性”，而不是强行下结论。</p>
+<p class="muted">&nbsp;</p>
+<h3>4.11 case、bad case 与评测体系关系</h3>
+<p class="muted">&nbsp;</p>
+<p>回答：</p>
+<p class="muted">&nbsp;</p>
+<p>这个项目里，case 不是附属物，而是核心资产。</p>
+<p class="muted">&nbsp;</p>
+<p>原因有三点：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>这个产品的质量最终要靠真实案例来验证</li></ul>
+<ul><li>bad case 能暴露系统的薄弱点</li></ul>
+<ul><li>测试集能让迭代不是靠感觉，而是靠可回归的证据</li></ul>
+<p class="muted">&nbsp;</p>
+<p>case、bad case 和评测体系的关系应该是：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>PRD 定义产品要解决什么</li></ul>
+<ul><li>case 描述真实问题怎么出现</li></ul>
+<ul><li>bad case 描述系统最容易出错的地方</li></ul>
+<ul><li>评测体系定义每次升级后有没有变好</li></ul>
+<p class="muted">&nbsp;</p>
+<p>种子 case 的作用，不只是“先有几个样本”，而是先建立产品的第一个训练集和回归基线。</p>
+<p class="muted">&nbsp;</p>
+<h3>4.12 MVP 范围</h3>
+<p class="muted">&nbsp;</p>
+<p>回答：</p>
+<p class="muted">&nbsp;</p>
+<p>第一版 MVP 不求覆盖全部场景，只求覆盖一条最完整的链路。</p>
+<p class="muted">&nbsp;</p>
+<p>首版 MVP 建议范围：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>出库阻塞问题接入</li></ul>
+<ul><li>基础归类与上下文补全</li></ul>
+<ul><li>处理建议生成</li></ul>
+<ul><li>建议解释</li></ul>
+<ul><li>人工确认</li></ul>
+<ul><li>执行结果反查</li></ul>
+<ul><li>case 沉淀</li></ul>
+<p class="muted">&nbsp;</p>
+<p>首版不做的部分：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>不做全局异常总入口</li></ul>
+<ul><li>不做复杂的自动执行编排</li></ul>
+<ul><li>不做过多角色扩张</li></ul>
+<ul><li>不做广义行业问答</li></ul>
+<p class="muted">&nbsp;</p>
+<p>MVP 的标准不是功能多，而是闭环完整。</p>
+<p class="muted">&nbsp;</p>
+<h3>4.13 迭代计划</h3>
+<p class="muted">&nbsp;</p>
+<p>回答：</p>
+<p class="muted">&nbsp;</p>
+<p>首版之后的迭代顺序建议是：</p>
+<p class="muted">&nbsp;</p>
+<ol><li>先把主场景 case 补完整</li></ol>
+<ol><li>再把输出模板固定下来</li></ol>
+<ol><li>再做评分 rubric</li></ol>
+<ol><li>再设计 Harness</li></ol>
+<ol><li>再扩大相邻场景</li></ol>
+<ol><li>最后再考虑更重的协议化和更广的能力边界</li></ol>
+<p class="muted">&nbsp;</p>
+<p>也就是说，这个项目的迭代顺序不是“先堆能力”，而是“先把一个场景做成闭环，再逐步外扩”。</p>
+<p class="muted">&nbsp;</p>
+<h3>4.14 版本记录</h3>
+<p class="muted">&nbsp;</p>
+<p>回答：</p>
+<p class="muted">&nbsp;</p>
+<p>v0.1 这一版的意义不是定最终答案，而是把问题对象、主场景和闭环方式先固定下来。</p>
+<p class="muted">&nbsp;</p>
+<p>这一版会记录三类变化：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>产品边界是否变化</li></ul>
+<ul><li>主场景是否变化</li></ul>
+<ul><li>case / 评测 / 交互是否开始支持主闭环</li></ul>
+<p class="muted">&nbsp;</p>
+<p>后续每次版本调整，都要能看出来：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>为什么改</li></ul>
+<ul><li>改了什么</li></ul>
+<ul><li>改动是为了更真实，还是为了更可测，还是为了更可落地</li></ul>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>5. 当前建议的文档体系</h2>
+<p class="muted">&nbsp;</p>
+<h3>5.1 主文档</h3>
+<p class="muted">&nbsp;</p>
+<ul><li>[主 PRD v0.1](D:/project/ops-agent-lab/docs/prd_master_v0.1.md)</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>5.2 当前支撑文档</h3>
+<p class="muted">&nbsp;</p>
+<ul><li>[产品定义与 PRD 初稿 v0.1](D:/project/ops-agent-lab/docs/product_prd_v0.1.md)</li></ul>
+<ul><li>[Case、Bad Case 与测试集策略 v0.1](D:/project/ops-agent-lab/eval/case_strategy_v0.1.md)</li></ul>
+<ul><li>[交互方式与 Agent 协作方式分析 v0.1](D:/project/ops-agent-lab/architecture/interaction_and_protocol_v0.1.md)</li></ul>
+<ul><li>[Seed Cases v0.1](D:/project/ops-agent-lab/cases/seed_cases_v0.1.md)</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>5.3 当前关系</h3>
+<p class="muted">&nbsp;</p>
+<p>建议后续采用下面的关系：</p>
+<p class="muted">&nbsp;</p>
+<ul><li><code>prd_master_v0.1.md</code> 作为唯一主产品基线</li></ul>
+<ul><li><code>product_prd_v0.1.md</code> 作为前期探索稿，后续内容逐步吸收到主 PRD</li></ul>
+<ul><li><code>case_strategy_v0.1.md</code> 负责说明 case 方法论</li></ul>
+<ul><li><code>seed_cases_v0.1.md</code> 负责承载真实 case 资产</li></ul>
+<ul><li><code>interaction_and_protocol_v0.1.md</code> 负责承载交互与协作选型</li></ul>
+<p class="muted">&nbsp;</p>
+<p>也就是说：</p>
+<p class="muted">&nbsp;</p>
+<p><strong>主 PRD 负责“统一定义”</strong></p>
+<p><strong>支撑文档负责“专项展开”</strong></p>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>6. 建议的近期推进顺序</h2>
+<p class="muted">&nbsp;</p>
+<p>当前建议后续按下面顺序推进：</p>
+<p class="muted">&nbsp;</p>
+<ol><li>过一遍主 PRD 结构</li></ol>
+<p>   目标：确认这份文档的章节框架是不是合理</p>
+<p class="muted">&nbsp;</p>
+<ol><li>正式写主 PRD v1 第一轮内容</li></ol>
+<p>   重点先写：</p>
+<ul><li>产品背景与目标</li></ul>
+<ul><li>产品边界</li></ul>
+<ul><li>主场景定义</li></ul>
+<ul><li>用户与角色</li></ul>
+<ul><li>痛点</li></ul>
+<ul><li>核心流程</li></ul>
+<p class="muted">&nbsp;</p>
+<ol><li>再补交互、能力、风控、MVP</li></ol>
+<p class="muted">&nbsp;</p>
+<ol><li>再补版本记录和引用支撑文档</li></ol>
+<p class="muted">&nbsp;</p>
+<ol><li>与此同时，种子 case 持续增长，但不抢主 PRD 主线</li></ol>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>7. 当前对 Git 的建议</h2>
+<p class="muted">&nbsp;</p>
+<p>建议从现在开始正式采用 Git 维护这个项目。</p>
+<p class="muted">&nbsp;</p>
+<p>当前阶段的 Git 价值主要有四个：</p>
+<p class="muted">&nbsp;</p>
+<ol><li>记录产品定义演化过程</li></ol>
+<ol><li>记录边界变化</li></ol>
+<ol><li>记录 case 资产增长</li></ol>
+<ol><li>为后续 Harness 回归提供版本基线</li></ol>
+<p class="muted">&nbsp;</p>
+<p>建议 commit 的粒度不要过碎，但要清晰有意义。</p>
+<p class="muted">&nbsp;</p>
+<p>推荐的 commit 类型可以非常简单：</p>
+<p class="muted">&nbsp;</p>
+<ul><li><code>docs:</code> 文档结构调整</li></ul>
+<ul><li><code>prd:</code> 主 PRD 内容推进</li></ul>
+<ul><li><code>cases:</code> 新增或修订 case</li></ul>
+<ul><li><code>eval:</code> 评测策略更新</li></ul>
+<ul><li><code>arch:</code> 架构与交互方案更新</li></ul>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>8. 本轮输出结论</h2>
+<p class="muted">&nbsp;</p>
+<p>本轮的结论不是“PRD 已经写完”，而是：</p>
+<p class="muted">&nbsp;</p>
+<ol><li>现在应该进入正式写主 PRD 的阶段。</li></ol>
+<ol><li>当前不建议把 PRD 拆成多个并行主文档。</li></ol>
+<ol><li>当前适合维护一个主 PRD 大文档，并通过 Git 做版本化管理。</li></ol>
+<ol><li>现有 case、评测、交互分析文档已经足够支撑主 PRD 起草。</li></ol>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>9. 下一步动作</h2>
+<p class="muted">&nbsp;</p>
+<p>下一步建议直接开始写：</p>
+<p class="muted">&nbsp;</p>
+<p><strong>主 PRD v1 第一轮正文</strong></p>
+<p class="muted">&nbsp;</p>
+<p>优先写的 6 个模块建议是：</p>
+<p class="muted">&nbsp;</p>
+<ol><li>产品背景与目标</li></ol>
+<ol><li>产品边界与非目标</li></ol>
+<ol><li>主场景定义</li></ol>
+<ol><li>用户与角色</li></ol>
+<ol><li>现状流程与核心痛点</li></ol>
+<ol><li>核心交互流程</li></ol>
+<p class="muted">&nbsp;</p>
+<p>等这 6 块写稳后，再继续往能力、风控、MVP、评测关系上压。</p>
+<p class="muted">&nbsp;</p>
+</div></div></body></html>
+

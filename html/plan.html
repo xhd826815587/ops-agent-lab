@@ -1,0 +1,344 @@
+﻿<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Plan v0.2</title>
+<style>body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.7;background:#f6f7fb;color:#1f2937}.wrap{max-width:1060px;margin:0 auto;padding:32px 20px 64px}.card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:28px 30px;box-shadow:0 6px 24px rgba(15,23,42,.05)}h1,h2,h3,h4{line-height:1.25}h1{font-size:2rem;margin:0 0 1rem}h2{font-size:1.45rem;margin:2rem 0 1rem;padding-top:1rem;border-top:1px solid #eef2f7}h3{font-size:1.12rem;margin:1.25rem 0 .65rem}p,li,td,th{font-size:1rem}ul,ol{padding-left:1.4rem}code{background:#eef2ff;padding:.15rem .35rem;border-radius:6px}pre{background:#0f172a;color:#e2e8f0;padding:16px;border-radius:12px;overflow:auto}a{color:#2563eb}table{width:100%;border-collapse:collapse;margin:16px 0}th,td{border:1px solid #e5e7eb;padding:10px 12px;vertical-align:top;text-align:left}th{background:#f8fafc}.muted{color:#6b7280}.hr{border:none;border-top:1px solid #e5e7eb;margin:24px 0}.blockquote{border-left:4px solid #c7d2fe;background:#eef2ff;padding:12px 16px;border-radius:8px} </style></head><body><div class="wrap"><div class="card">
+<h1>Project Plan v0.2</h1>
+<h1>Project Plan v0.2</h1>
+<p class="muted">&nbsp;</p>
+<h2>1. 这份文件的作用</h2>
+<p class="muted">&nbsp;</p>
+<p><code>plan.md</code> 是这个项目的总控文件，不负责承载产品细节，只负责管理推进顺序和状态。</p>
+<p class="muted">&nbsp;</p>
+<p>它回答四个问题：</p>
+<p class="muted">&nbsp;</p>
+<ol><li>我们当前处在哪个阶段</li></ol>
+<ol><li>接下来要做什么</li></ol>
+<ol><li>哪些文件是核心文档</li></ol>
+<ol><li>哪些文件是支持核心文档的支撑文件</li></ol>
+<p class="muted">&nbsp;</p>
+<p>当前原则：</p>
+<p class="muted">&nbsp;</p>
+<p><strong>先把整体计划梳理清楚，再持续推进主 PRD、case、评测和 Harness。</strong></p>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>2. 当前进度</h2>
+<p class="muted">&nbsp;</p>
+<h3>已完成</h3>
+<p class="muted">&nbsp;</p>
+<ul><li>项目目录初始化</li></ul>
+<ul><li>Git 仓库初始化</li></ul>
+<ul><li>主场景收敛为 <code>出库阻塞诊断与处置建议</code></li></ul>
+<ul><li>主 PRD 框架建立</li></ul>
+<ul><li>计划文档建立</li></ul>
+<ul><li>种子 case 第一版建立</li></ul>
+<ul><li>case / bad case / 测试集策略初稿</li></ul>
+<ul><li>人机交互与 Agent 协作方式初稿</li></ul>
+<ul><li>HTML 阅读版生成并可浏览器打开</li></ul>
+<ul><li>主 PRD 第 4.1 节 <code>产品背景与项目目标</code> 初稿完成</li></ul>
+<ul><li>主 PRD 第 4.2 - 4.14 节正式正文完成</li></ul>
+<ul><li>文档总索引 <code>index.md</code> 创建</li></ul>
+<ul><li><code>index.md</code> 升级为带更新时间和变更摘要的目录面板</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>进行中</h3>
+<p class="muted">&nbsp;</p>
+<ul><li>核心文档与支持文档关系固化</li></ul>
+<ul><li>开始进入 case 评分 rubric 与输出模板准备</li></ul>
+<ul><li>反馈闭环设计补充</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>待完成</h3>
+<p class="muted">&nbsp;</p>
+<ul><li>主 PRD 正文第一轮</li></ul>
+<ul><li>case 评分 rubric</li></ul>
+<ul><li>输出卡片模板</li></ul>
+<ul><li>Harness 设计文档</li></ul>
+<ul><li>迭代节奏与版本记录机制</li></ul>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>3. 项目总阶段</h2>
+<p class="muted">&nbsp;</p>
+<p>建议项目按 6 个阶段推进。</p>
+<p class="muted">&nbsp;</p>
+<h3>Phase 0：项目基线建立</h3>
+<p class="muted">&nbsp;</p>
+<p>目标：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>统一目录</li></ul>
+<ul><li>建立 Git</li></ul>
+<ul><li>收敛主场景</li></ul>
+<ul><li>形成总计划</li></ul>
+<p class="muted">&nbsp;</p>
+<p>产出：</p>
+<p class="muted">&nbsp;</p>
+<ul><li><code>plan.md</code></li></ul>
+<ul><li>主 PRD 框架</li></ul>
+<ul><li>初步 case 文档</li></ul>
+<p class="muted">&nbsp;</p>
+<p>状态：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>已完成</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>Phase 1：产品定义与主 PRD</h3>
+<p class="muted">&nbsp;</p>
+<p>目标：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>把产品写成统一主文档</li></ul>
+<ul><li>明确边界、角色、流程、交互、MVP</li></ul>
+<p class="muted">&nbsp;</p>
+<p>产出：</p>
+<p class="muted">&nbsp;</p>
+<ul><li><code>docs/prd_master_v0.1.md</code></li></ul>
+<p class="muted">&nbsp;</p>
+<p>状态：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>已完成第一轮正文，进入审核与支撑文档准备</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>Phase 2：场景资产化</h3>
+<p class="muted">&nbsp;</p>
+<p>目标：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>把主场景拆成完整 case 资产</li></ul>
+<ul><li>形成 bad case、回归 case、种子测试集</li></ul>
+<p class="muted">&nbsp;</p>
+<p>产出：</p>
+<p class="muted">&nbsp;</p>
+<ul><li><code>cases/seed_cases_v0.1.md</code></li></ul>
+<ul><li>后续扩展的 case 库</li></ul>
+<p class="muted">&nbsp;</p>
+<p>状态：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>进行中</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>Phase 3：交互与输出结构定稿</h3>
+<p class="muted">&nbsp;</p>
+<p>目标：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>确定用户交互形态</li></ul>
+<ul><li>确定输出卡片模板</li></ul>
+<ul><li>明确不同角色看到的内容差异</li></ul>
+<p class="muted">&nbsp;</p>
+<p>产出：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>交互稿</li></ul>
+<ul><li>输出模板</li></ul>
+<p class="muted">&nbsp;</p>
+<p>状态：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>待开始正式展开</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>Phase 4：评测与 Harness 设计</h3>
+<p class="muted">&nbsp;</p>
+<p>目标：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>把 case 变成可跑的评测资产</li></ul>
+<ul><li>确定回归机制</li></ul>
+<p class="muted">&nbsp;</p>
+<p>产出：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>rubric v1</li></ul>
+<ul><li>Harness 设计稿</li></ul>
+<ul><li>测试集分层方案</li></ul>
+<p class="muted">&nbsp;</p>
+<p>状态：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>待开始正式展开</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>Phase 5：MVP 设计与实现准备</h3>
+<p class="muted">&nbsp;</p>
+<p>目标：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>把前面的产品定义、case、评测、交互收敛成 MVP 范围</li></ul>
+<p class="muted">&nbsp;</p>
+<p>产出：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>MVP 范围说明</li></ul>
+<ul><li>实现优先级</li></ul>
+<ul><li>技术准备清单</li></ul>
+<p class="muted">&nbsp;</p>
+<p>状态：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>待开始正式展开</li></ul>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>4. 当前推进顺序</h2>
+<p class="muted">&nbsp;</p>
+<p>后续严格按这个顺序推进：</p>
+<p class="muted">&nbsp;</p>
+<ol><li>完善 <code>plan.md</code></li></ol>
+<ol><li>进入主 PRD 第一轮正文</li></ol>
+<ol><li>补充 case 资产</li></ol>
+<ol><li>编写 case 评分 rubric</li></ol>
+<ol><li>设计输出卡片模板</li></ol>
+<ol><li>设计 Harness</li></ol>
+<ol><li>收敛 MVP</li></ol>
+<p class="muted">&nbsp;</p>
+<p>也就是说：</p>
+<p class="muted">&nbsp;</p>
+<p><strong>不是先把 PRD 一口气写完，而是先定路线，再写 PRD，再让 case / 评测 / 交互围绕 PRD 长出来。</strong></p>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>5. 核心文档与支撑文档</h2>
+<p class="muted">&nbsp;</p>
+<h3>5.1 核心文档</h3>
+<p class="muted">&nbsp;</p>
+<p>核心文档是直接定义项目方向和后续工作基线的文件。</p>
+<p class="muted">&nbsp;</p>
+<h4>1. `plan.md`</h4>
+<p class="muted">&nbsp;</p>
+<p>作用：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>管总计划</li></ul>
+<ul><li>定阶段顺序</li></ul>
+<ul><li>规定核心文档和支撑文档关系</li></ul>
+<p class="muted">&nbsp;</p>
+<p>地位：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>项目推进总入口</li></ul>
+<p class="muted">&nbsp;</p>
+<h4>2. `docs/prd_master_v0.1.md`</h4>
+<p class="muted">&nbsp;</p>
+<p>作用：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>项目的唯一主产品基线</li></ul>
+<ul><li>后续 PRD 正文的正式承载位置</li></ul>
+<p class="muted">&nbsp;</p>
+<p>地位：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>产品定义主文档</li></ul>
+<p class="muted">&nbsp;</p>
+<h4>3. `cases/seed_cases_v0.1.md`</h4>
+<p class="muted">&nbsp;</p>
+<p>作用：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>当前主场景下的核心案例资产起点</li></ul>
+<p class="muted">&nbsp;</p>
+<p>地位：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>产品训练资产核心入口</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>5.2 支撑文档</h3>
+<p class="muted">&nbsp;</p>
+<p>支撑文档是为核心文档提供分析、细化和方法支持的文件。</p>
+<p class="muted">&nbsp;</p>
+<h4>1. `docs/product_prd_v0.1.md`</h4>
+<p class="muted">&nbsp;</p>
+<p>作用：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>前期产品探索稿</li></ul>
+<ul><li>后续内容逐步吸收到主 PRD</li></ul>
+<p class="muted">&nbsp;</p>
+<h4>2. `eval/case_strategy_v0.1.md`</h4>
+<p class="muted">&nbsp;</p>
+<p>作用：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>解释 case、bad case、测试集怎么构建</li></ul>
+<p class="muted">&nbsp;</p>
+<h4>3. `architecture/interaction_and_protocol_v0.1.md`</h4>
+<p class="muted">&nbsp;</p>
+<p>作用：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>解释人机交互方式</li></ul>
+<ul><li>解释 Agent 内部协作方式</li></ul>
+<p class="muted">&nbsp;</p>
+<h3>5.3 后续新增的支撑文档</h3>
+<p class="muted">&nbsp;</p>
+<h4>1. `eval/rubric_v0.1.md`</h4>
+<p class="muted">&nbsp;</p>
+<p>作用：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>评分标准</li></ul>
+<ul><li>case 如何评测</li></ul>
+<p class="muted">&nbsp;</p>
+<h4>2. `architecture/harness_design_v0.1.md`</h4>
+<p class="muted">&nbsp;</p>
+<p>作用：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>Harness 结构</li></ul>
+<ul><li>回放与回归策略</li></ul>
+<p class="muted">&nbsp;</p>
+<h4>3. `cases/output_templates_v0.1.md`</h4>
+<p class="muted">&nbsp;</p>
+<p>作用：</p>
+<p class="muted">&nbsp;</p>
+<ul><li>不同 case 的目标输出卡片模板</li></ul>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>6. 文档关系</h2>
+<p class="muted">&nbsp;</p>
+<p>建议后续按下面逻辑理解整个项目：</p>
+<p class="muted">&nbsp;</p>
+<ul><li><code>plan.md</code></li></ul>
+<p>  -&gt; 决定项目怎么推进</p>
+<p class="muted">&nbsp;</p>
+<ul><li><code>docs/prd_master_v0.1.md</code></li></ul>
+<p>  -&gt; 定义产品是什么</p>
+<p class="muted">&nbsp;</p>
+<ul><li><code>cases/seed_cases_v0.1.md</code></li></ul>
+<p>  -&gt; 定义产品面对哪些真实问题</p>
+<p class="muted">&nbsp;</p>
+<ul><li><code>eval/case_strategy_v0.1.md</code></li></ul>
+<p>  -&gt; 定义这些问题怎么沉淀成测试资产</p>
+<p class="muted">&nbsp;</p>
+<ul><li><code>architecture/interaction_and_protocol_v0.1.md</code></li></ul>
+<p>  -&gt; 定义系统和用户、Agent 和 Agent 怎么互动</p>
+<p class="muted">&nbsp;</p>
+<p>后续新增的：</p>
+<p class="muted">&nbsp;</p>
+<ul><li><code>eval/rubric_v0.1.md</code></li></ul>
+<p>  -&gt; 定义怎么评分</p>
+<p class="muted">&nbsp;</p>
+<ul><li><code>architecture/harness_design_v0.1.md</code></li></ul>
+<p>  -&gt; 定义怎么回放、回归、验证</p>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>7. PRD 之后要做什么</h2>
+<p class="muted">&nbsp;</p>
+<p>主 PRD 不是终点。</p>
+<p class="muted">&nbsp;</p>
+<p>主 PRD 完成第一轮之后，建议紧接着做以下事情：</p>
+<p class="muted">&nbsp;</p>
+<ol><li>完整扩写主场景 case</li></ol>
+<ol><li>给 case 配输出模板</li></ol>
+<ol><li>写评分 rubric</li></ol>
+<ol><li>设计 Harness</li></ol>
+<ol><li>收敛 MVP 范围与优先级</li></ol>
+<p class="muted">&nbsp;</p>
+<p>也就是说，PRD 后面的工作主线应该是：</p>
+<p class="muted">&nbsp;</p>
+<p><strong>PRD -&gt; case -&gt; 输出模板 -&gt; 评分 -&gt; Harness -&gt; MVP</strong></p>
+<p class="muted">&nbsp;</p>
+<p>不是写完 PRD 就直接开始做代码。</p>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>8. 更新规则</h2>
+<p class="muted">&nbsp;</p>
+<p>以后任何阶段性进展完成后，都要先更新 <code>plan.md</code> 再推进下一步。</p>
+<p class="muted">&nbsp;</p>
+<p>建议每次更新至少同步三件事：</p>
+<p class="muted">&nbsp;</p>
+<ol><li>当前已完成项</li></ol>
+<ol><li>当前进行中项</li></ol>
+<ol><li>下一步待办项</li></ol>
+<p class="muted">&nbsp;</p>
+<p>如果出现新的里程碑，也要同步补到对应阶段里。</p>
+<p class="muted">&nbsp;</p>
+<hr class="hr">
+<p class="muted">&nbsp;</p>
+<h2>9. 下一步动作</h2>
+<p class="muted">&nbsp;</p>
+<p>下一步建议：</p>
+<p class="muted">&nbsp;</p>
+<ol><li>先由你审核 <code>docs/prd_master_v0.1.md</code> 的第一轮正文</li></ol>
+<ol><li>我们根据你的反馈再收口边界和措辞</li></ol>
+<ol><li>随后开始 <code>case 评分 rubric</code> 与 <code>输出模板</code> 的细化</li></ol>
+<ol><li>同时遵守“每完成一个节点就更新 <code>plan.md</code>”的规则</li></ol>
+<p class="muted">&nbsp;</p>
+</div></div></body></html>
+
